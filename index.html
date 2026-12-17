@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TestGen - Digital Mock Tests</title>
+<style>
+:root{--ink:#0f1f3d;--mut:#55657e;--line:#d6e2f0;--bg:#eef5fc;--pri:#0d55c8;--priD:#0a3f99;--navy:#0b2a6f;--yel:#f5a623;--org:#f39200;--ok:#1d8a4a;--warn:#b7791f;--bad:#c53030;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Nirmala UI","Noto Sans Devanagari","Mangal",sans-serif;color:var(--ink);background:var(--bg)}
+header.top{display:flex;align-items:center;gap:18px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{font-weight:700;font-size:18px;color:var(--pri);cursor:pointer}
+#nav{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}
+#nav a{color:var(--ink);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+#nav a.on{border-color:var(--pri);color:var(--pri);font-weight:600}
+#nav .who{color:var(--mut);font-size:13px}
+main{max-width:1050px;margin:20px auto;padding:0 16px 90px}
+h1{font-size:34px;margin:6px 0}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card.good{border-left:4px solid var(--ok)}.card.warn{border-left:4px solid var(--warn)}
+.narrow{max-width:620px;margin:0 auto}.center{text-align:center}
+.hero{text-align:center;padding:26px 0 10px}.hero p{color:var(--mut);max-width:560px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}.note{font-size:13px;color:var(--mut)}.err{color:var(--bad)}
+label{display:block;margin:10px 0;font-weight:500}
+label.inl{display:inline-block;margin:0 10px 0 0}label.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:400}
+input,select,textarea{font:inherit;color:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-top:4px}
+input[type=radio],input[type=checkbox]{width:auto;margin:0}
+label.inl select,label.inl input{width:auto}
+textarea{resize:vertical}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:6px;text-decoration:none;display:inline-block}
+.btn:hover{background:#eef2f7}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--priD)}
+.btn.dng{color:var(--bad)}.btn.sm{padding:4px 9px;font-size:13px}.btn.big{padding:11px 22px;font-size:16px}.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.between{justify-content:space-between}.row.center{justify-content:center;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.steps{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}.st{display:flex;align-items:center;gap:8px;color:var(--mut)}.st span{width:24px;height:24px;border-radius:50%;background:#e5eaf0;display:grid;place-items:center;font-size:13px}
+.st.on{color:var(--ink);font-weight:600}.st.on span{background:var(--pri);color:#fff}.st.done span{background:var(--ok);color:#fff}
+.drop{border:2px dashed #b8c2d0;border-radius:10px;padding:26px;text-align:center;cursor:pointer;background:#fafbfd;margin:10px 0}.drop.over{background:#eaf1fc;border-color:var(--pri)}
+.frow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #eef0f3;font-size:13px}
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.tbl.sm td,.tbl.sm th{font-size:13px}.tbl input{margin:0;max-width:90px}.stemc{max-width:320px}.scroll{overflow-x:auto}
+.acts{white-space:nowrap}
+.sticky{position:sticky;top:56px;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.chip{display:inline-block;padding:1px 8px;border-radius:99px;background:#e9eef5;font-size:12px}.chip.ok{background:#dff3e6;color:#14532d}.chip.bad{background:#fde2e2;color:#7f1d1d}
+.qc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;transition:background .6s}
+.qc.flash{background:#fff8d6}.qc.busy{opacity:.55;pointer-events:none}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.qh .sp{flex:1}.tag{background:#e9eef5;border-radius:4px;padding:1px 8px;font-size:12px}
+.qh .mk{width:64px;padding:3px 6px}.qh .bsel{padding:4px 6px;width:auto;max-width:230px}
+.stem{font-weight:500}.opt{display:flex;gap:8px;align-items:center;margin:5px 0}.opt .ot{margin:0}
+.codebox{display:flex;gap:12px;align-items:center;justify-content:center;margin:12px 0;flex-wrap:wrap}.codebox .lbl{color:var(--mut);width:80px;text-align:right}
+.code{font:700 34px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;background:#eef3fb;padding:10px 18px;border-radius:8px}
+.link{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#f1f3f6;padding:8px 10px;border-radius:6px;max-width:420px;overflow-wrap:anywhere;text-align:left}
+.qr{display:flex;justify-content:center;margin:10px 0;min-height:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.kv{font-size:22px;font-weight:700}.kl{font-size:12px;color:var(--mut)}.kpis.sm .kv{font-size:18px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.cols2 .card{margin-bottom:14px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}
+.bar{flex:1;background:#e9edf2;border-radius:99px;height:10px;overflow:hidden}.fill{height:100%}.fill.g{background:var(--ok)}.fill.y{background:#d69e2e}.fill.r{background:var(--bad)}
+.prow{display:flex;gap:10px;align-items:center;margin:6px 0}.pl{width:38%;font-size:13px}.pv{width:48px;text-align:right;font-size:13px}
+.dist{display:flex;gap:14px;align-items:flex-end;height:130px;margin:8px 0 12px}.dcol{flex:1;text-align:center}.dbar{background:var(--pri);border-radius:4px 4px 0 0;min-height:2px}.dn{font-size:12px}.dl{font-size:12px;color:var(--mut)}
+.srow{cursor:pointer}.srow:hover{background:#f5f8fc}.drow td{background:#fafbfd}.detail{padding:6px 4px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:12px;position:sticky;top:56px;z-index:10}
+.timer{font:700 22px ui-monospace,Menlo,monospace}.timer.low{color:var(--bad)}
+.tlayout{display:grid;grid-template-columns:1fr 230px;gap:14px;align-items:start}@media(max-width:760px){.tlayout{grid-template-columns:1fr}}
+.qstem{font-size:17px;margin:8px 0 14px;white-space:pre-wrap}.sopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer;font-weight:400}.sopt:hover{background:#f3f7fd}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:10px 0}.qn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 0;cursor:pointer}.qn.done{background:#dff3e6}.qn.flag{background:#fdf0c8}.qn.cur{outline:2px solid var(--pri)}
+.bigscore{font-size:44px;font-weight:800;color:var(--pri)}
+.rv{padding:8px 0;border-bottom:1px solid #eef0f3}
+.gbtn{display:flex;justify-content:center;margin:16px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#243b53;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}#toast.bad{background:var(--bad)}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;z-index:50}#modal[hidden]{display:none}.mbox{background:#fff;border-radius:12px;padding:20px 22px;max-width:420px;width:90%}
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.tab{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:99px}.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mtx td,.mtx th{text-align:center;padding:4px 6px}.mtx td:nth-child(2),.mtx th:nth-child(2){text-align:left}.mg{background:#dff3e6}.my{background:#fdf0c8}.mr{background:#fde2e2}.mb{background:#eceff3;color:#888}
+.optd{margin:8px 0}.qwc .kpis{margin:8px 0}.kv.sm2{font-size:13px;font-weight:600}details.ans{margin-top:8px}details.ans summary{cursor:pointer;font-weight:600}
+
+/* ===== THEME (matches the TestGen design) ===== */
+body{background:linear-gradient(180deg,#f6faff 0%,#e9f3fd 60%,#e3effb 100%);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+header.top{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid #dce8f6;padding:8px 22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.logo-ic{width:48px;height:48px;filter:drop-shadow(0 3px 5px rgba(11,42,111,.3))}.hwm{display:flex;flex-direction:column;line-height:1}.hwm .by{font-size:12px;color:var(--mut);font-weight:600;margin-top:4px;letter-spacing:.02em}.bdiv{width:2px;height:30px;background:var(--navy);opacity:.8}
+.wm{font-weight:800;letter-spacing:-.02em;font-size:26px;line-height:1;display:inline-flex;align-items:baseline;gap:0}.wm-n{font-size:.5em;color:var(--org);margin-right:6px;letter-spacing:.02em;align-self:center}.wm-t{color:var(--navy)}.wm-g{color:var(--pri)}
+.wm.big{font-size:clamp(48px,9vw,104px)}.wm.big .wm-n{font-size:.28em}
+#nav a{font-weight:500}.btn.pri,.btn.pri:hover{background:linear-gradient(180deg,#1666e0,#0b47b0);border-color:#0b47b0}
+.btn{border-radius:10px}.card{border-radius:16px;border-color:#d9e6f5;box-shadow:0 6px 20px rgba(13,60,140,.06)}
+h2,h3{color:var(--navy)}
+.home{position:relative;max-width:1100px;margin:0 auto}
+.heroW{position:relative;text-align:center;padding:30px 0 10px}
+.tagline{position:absolute;right:0;top:4px;font-style:italic;font-weight:700;color:var(--navy);font-size:20px}.tagline:after{content:"";display:block;height:4px;border-radius:4px;background:var(--yel);width:75%;margin:6px 0 0 auto;transform:rotate(-3deg)}
+.hero{padding:10px 0 6px;position:relative;z-index:1}.hero p{font-size:clamp(16px,2.2vw,22px);color:var(--navy);max-width:700px;margin:14px auto 0}
+.swoosh{height:6px;width:170px;margin:2px auto 0;border-radius:6px;background:var(--yel);transform:rotate(-2deg)}
+.art{position:absolute;width:190px;top:12px;pointer-events:none;z-index:0}.art-l{left:-40px}.art-r{right:-20px;top:70px;width:180px}
+.deco{position:absolute;width:56px;opacity:.9}.deco-l{left:-70px;top:430px}.deco-r{right:-70px;top:420px}
+@media(max-width:1000px){.tagline:after{margin:6px auto 0;width:50%}.art{width:120px;opacity:.5}.art-l{left:-10px}.art-r{right:-10px}.tagline{position:static;margin-bottom:6px}.deco{display:none}}
+@media(max-width:640px){.art{display:none}}
+.rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin:26px 0 18px}
+.rc{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(13,60,140,.12);position:relative;padding-bottom:40px}
+.rc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:radial-gradient(120% 90px at 30% 110%,var(--wv) 60%,transparent 61%),radial-gradient(90% 70px at 90% 120%,var(--wv2) 60%,transparent 61%);pointer-events:none}
+.rc-t{border:2px solid #9fc2f2;--wv:#cfe2fb;--wv2:#a9cdf7}.rc-s{border:2px solid #f7d488;--wv:#fdeec6;--wv2:#fbe0a0}
+.rch{display:flex;align-items:center;gap:18px;padding:18px 26px;color:#fff}.rch h2{color:#fff;margin:0;font-size:clamp(22px,3vw,34px);font-weight:800}.rcd{width:2px;height:44px;background:rgba(255,255,255,.75)}
+.rc-t .rch{background:linear-gradient(180deg,#1660d6,#0a3fa0)}.rc-s .rch{background:linear-gradient(180deg,#fbc531,#f5a300)}.rc-s .rch h2{color:#1a1a1a}.rc-s .rcd{background:rgba(0,0,0,.6)}.rc-s .cic path,.rc-s .cic circle{fill:#fff}
+.cic{width:58px;height:46px;flex:none}
+.rcb{padding:22px 28px 10px;text-align:center;position:relative;z-index:1}.rcb p{font-size:19px;margin:0 0 18px}
+.pill{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:99px;padding:13px 40px;cursor:pointer;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.15);display:inline-flex;align-items:center;gap:12px}
+.pill.blue{background:linear-gradient(180deg,#1666e0,#0a42a6)}.pill.orange{background:linear-gradient(180deg,#fbb432,#f28c00)}.pill:hover{filter:brightness(1.06)}.pi{font-size:.9em}
+.codein{display:flex;align-items:center;gap:10px;border:2px solid #dfe5ee;border-radius:12px;padding:4px 14px;margin:0 auto 18px;max-width:440px;background:#fff}.codein input{border:0;margin:0;font-size:20px;letter-spacing:.08em;text-transform:uppercase}.codein input:focus{outline:none}.key{font-size:20px;opacity:.7}
+.infobar{display:flex;gap:14px;align-items:center;justify-content:center;background:rgba(255,255,255,.85);border:1px solid #d6e4f5;border-radius:16px;padding:14px 22px;font-size:16px;color:var(--navy);margin:6px 0 24px}
+.ii{flex:none;width:34px;height:34px;border-radius:50%;background:#1666e0;color:#fff;font:700 20px Georgia,serif;display:grid;place-items:center}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0 0 24px}.s4{background:#fff;border:1px solid #d9e6f5;border-radius:16px;padding:16px 18px;box-shadow:0 6px 16px rgba(13,60,140,.06)}
+.s4n{width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#fbc531,#f5a300);color:#1a1a1a;font-weight:800;display:grid;place-items:center;margin-bottom:8px}.s4 b{color:var(--navy);display:block}.s4 div:last-child{color:var(--mut);font-size:14px}
+.devcard{display:flex;gap:24px;align-items:center;background:linear-gradient(120deg,#0b2a6f,#1452c0);color:#fff;border-radius:22px;padding:24px 28px;margin:6px 0 30px;box-shadow:0 14px 30px rgba(11,42,111,.25)}
+.devcard h3{color:#fff;margin:2px 0;font-size:24px}.devlbl{color:#ffd27a;font-size:13px;text-transform:uppercase;letter-spacing:.08em}.devrole{font-weight:600}.devschool{opacity:.9;font-size:14px}
+.devtags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.devtags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 12px;font-size:13px}
+.devsite{color:#ffd27a;font-weight:700;text-decoration:none}.devsite:hover{text-decoration:underline}
+@media(max-width:600px){.devcard{flex-direction:column;text-align:center}.devtags{justify-content:center}}
+.avatar{border-radius:50%;object-fit:cover;background:linear-gradient(180deg,#fbc531,#f39200);color:#0b2a6f;font-weight:800;display:grid;place-items:center;flex:none;
+ border:5px solid #f1c24a;box-shadow:0 0 0 3px #a8770e,0 0 0 7px #f7d777,0 10px 22px rgba(0,0,0,.35)}
+.avatar.lg{width:130px;height:130px;font-size:40px}.avatar.md{width:112px;height:112px;font-size:34px}.avatar.sm{width:54px;height:54px;font-size:18px;border-width:2px;box-shadow:0 0 0 2px #f7d777}
+.devcard{position:relative;overflow:hidden}.devcard .vine{position:absolute;right:-10px;top:-20px;height:120%;opacity:.95;pointer-events:none}.devinfo{position:relative;z-index:1;max-width:calc(100% - 200px)}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.chipl{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff!important;font-weight:600;font-size:15px;text-decoration:none!important}
+.chipl:hover{background:rgba(255,255,255,.24)}.chipl svg{width:16px;height:16px;flex:none}
+footer#foot{margin-top:40px;color:#fff;position:relative;background:transparent;padding:0 16px 16px}
+.fwave{height:0}
+.fcard{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;border-radius:22px;padding:22px 30px 18px;background:radial-gradient(120% 140% at 90% 100%,#8a55d6 0%,transparent 55%),linear-gradient(120deg,#3a1fa0 0%,#4a30b8 45%,#5b3fc6 100%);box-shadow:0 14px 34px rgba(58,31,160,.3)}
+.fcard .vine{position:absolute;right:8px;top:-10px;height:115%;pointer-events:none}
+.ftop{max-width:calc(100% - 200px);display:flex;align-items:center;gap:24px;position:relative;z-index:1}.fname{font-size:26px;font-weight:800;letter-spacing:.01em}.frole{color:#dcd6f7;font-weight:500;margin-top:4px}
+.fcard .chips2,.fline,.fbot{position:relative;z-index:1;max-width:calc(100% - 300px)}.fcard .chips2{margin:14px 0 26px 70px;gap:30px}.fcard .chipl{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.fline{height:1px;background:rgba(255,255,255,.3);margin:14px 0 10px}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;opacity:.95}
+.flogo{display:inline-flex;align-items:center;gap:8px}.flogo .logo-ic{width:30px;height:28px}.flogo .wm{font-size:18px}.flogo .wm-t{color:#fff}.flogo .wm-g{color:#a9d0ff}.flogo em{color:#ffd27a;font-size:13px;font-weight:700}
+.fsmall{font-size:13px;opacity:.85}
+@media(max-width:760px){.ftop{max-width:100%}.fcard .chips2{margin:14px 0 18px;gap:10px}.fcard .vine,.devcard .vine{opacity:.25;height:90%}.fcard .chips2,.fline,.fbot,.devinfo{max-width:100%}.ftop{flex-direction:column;text-align:center}.fcard .chips2{justify-content:center}.devcard .chips2{justify-content:center}}
+.tbar,.sticky{border-radius:16px}.kpi{border-radius:14px}.tab.on{background:linear-gradient(180deg,#1666e0,#0b47b0)}
+@media print{footer#foot{display:none!important}}
+@media print{body.print-one main>*{display:none!important}body.print-one main .scard.pr{display:block!important}body.print-one #app{display:block!important}body.print-one #app>*:not(.scard){display:none!important}details.ans{display:block}header.top,.noprint,#toast,.sticky{display:none!important}body{background:#fff}.card{break-inside:avoid;border-color:#ccc}.drow{display:table-row!important}.drow[hidden]{display:table-row!important}}
+</style>
+<script>
+/* ===== SETUP: after deploying Code.gs, paste the two values below (see the steps at the top of Code.gs) ===== */
+var CONFIG = { BACKEND_URL: '', GOOGLE_CLIENT_ID: '' };
+</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="?" onclick="location.href=location.href.split('?')[0];return false"><span id="hlogo"></span><span class="bdiv"></span><span id="hwm"></span></a><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<div id="toast"></div><div id="modal" hidden></div>
+<script>
+/* ===== BRAND: logo, illustrations, developer details (edit DEV to change footer/about details) ===== */
+var DEV = {
+  name: 'Abhishekh Shukla',
+  initials: 'AS',
+  photo: 'data:image/jpeg;base64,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',
+  phone: '+91 8576893619', email: 'abhishekhshukla091@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/abhishekh-shukla-724563107',
+  role: 'Hindi Teacher & Curriculum Coordinator',
+  extra: ['CBSE Resource Person', 'House Master, Meera House', 'Author, "The Architecture of Educational Excellence"'],
+  school: 'Jain International Residential School (JIRS), Jakkasandra, Bengaluru',
+  site: 'https://bestaitoolsforteacher.com', siteLabel: 'bestaitoolsforteacher.com',
+  tagline: 'Every chapter, a ready test.'
+};
+var LOGO_SVG = '<svg viewBox="0 0 64 64" class="logo-ic" role="img" aria-label="AS logo"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f3c23e"/><stop offset="1" stop-color="#a8770e"/></linearGradient>' +
+  '<linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e6fe0"/><stop offset="1" stop-color="#0b2a6f"/></linearGradient></defs>' +
+  '<circle cx="32" cy="32" r="31" fill="url(#lgR)"/><circle cx="32" cy="32" r="26" fill="url(#lgB)"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#f3c23e" stroke-width="1" opacity=".7"/>' +
+  '<text x="32" y="40.5" text-anchor="middle" font-family="Georgia,serif" font-size="23" font-weight="700" fill="#fff" letter-spacing="1">AS</text></svg>';
+var ART_BOOKS = '<svg viewBox="0 0 220 180" class="art art-l" aria-hidden="true"><ellipse cx="80" cy="95" rx="70" ry="60" fill="#CFE8F7" opacity=".7"/><path d="M20 60c10-25 30-30 40-28-5 15-20 28-40 28z" fill="#8FD0E8"/><path d="M150 40c5 25-5 40-15 45 0-15 5-30 15-45z" fill="#8FD0E8"/>' +
+  '<rect x="30" y="120" width="160" height="34" rx="6" fill="#1550B8"/><rect x="40" y="126" width="146" height="22" rx="3" fill="#fff"/><rect x="40" y="128" width="146" height="3" fill="#DDE6F5"/>' +
+  '<rect x="45" y="88" width="140" height="32" rx="6" fill="#F5A623"/><rect x="55" y="94" width="126" height="20" rx="3" fill="#fff"/>' +
+  '<path d="M60 70l60-28 60 28-60 26z" fill="#0B2E73"/><path d="M85 78v16c20 12 50 12 70 0V78l-35 16z" fill="#13398A"/><path d="M175 70v26" stroke="#F5A623" stroke-width="3"/><circle cx="175" cy="99" r="5" fill="#F5A623"/></svg>';
+var ART_CLIP = '<svg viewBox="0 0 200 200" class="art art-r" aria-hidden="true"><circle cx="110" cy="110" r="80" fill="#D6ECFA" opacity=".8"/><path d="M40 40l14 14M30 70h18M60 22l6 18" stroke="#F5A623" stroke-width="5" stroke-linecap="round"/>' +
+  '<g transform="rotate(12 110 110)"><rect x="55" y="40" width="110" height="140" rx="12" fill="#0B2E73"/><rect x="65" y="52" width="90" height="118" rx="6" fill="#fff"/><rect x="88" y="32" width="44" height="20" rx="6" fill="#1E6FE0"/>' +
+  '<path d="M75 80l6 6 10-12M75 108l6 6 10-12M75 136l6 6 10-12" stroke="#1E6FE0" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="98" y="78" width="44" height="6" rx="3" fill="#9CC3F5"/><rect x="98" y="106" width="44" height="6" rx="3" fill="#9CC3F5"/><rect x="98" y="134" width="36" height="6" rx="3" fill="#9CC3F5"/></g>' +
+  '<g transform="rotate(35 160 140)"><rect x="150" y="80" width="18" height="90" rx="4" fill="#F5A623"/><rect x="150" y="80" width="18" height="12" fill="#E2574C"/><path d="M150 170l9 18 9-18z" fill="#F3D9A8"/></g></svg>';
+var IC_TEACHER = '<svg viewBox="0 0 64 48" class="cic" aria-hidden="true"><circle cx="16" cy="12" r="7" fill="#fff"/><path d="M4 46V30c0-6 5-10 12-10s9 3 12 6l8-6 3 3-11 11v12z" fill="#fff"/><rect x="28" y="4" width="32" height="24" rx="2" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 20l6-6 4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
+var IC_STUDENT = '<svg viewBox="0 0 48 48" class="cic" aria-hidden="true"><path d="M24 4l20 8-20 8-20-8z" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#fff"/><path d="M8 46c0-9 7-14 16-14s16 5 16 14z" fill="#fff"/><path d="M40 13v10" stroke="#fff" stroke-width="2"/></svg>';
+var IC_BULB = '<svg viewBox="0 0 60 70" class="deco deco-l" aria-hidden="true"><path d="M30 12a16 16 0 0 0-9 29v7h18v-7a16 16 0 0 0-9-29z" fill="none" stroke="#7FB8EE" stroke-width="3"/><path d="M22 54h16M24 60h12M30 2v4M8 12l4 3M52 12l-4 3M2 32h5M53 32h5" stroke="#7FB8EE" stroke-width="3" stroke-linecap="round"/></svg>';
+var IC_NODES = '<svg viewBox="0 0 60 60" class="deco deco-r" aria-hidden="true"><g fill="none" stroke="#7FB8EE" stroke-width="3"><circle cx="30" cy="30" r="8"/><circle cx="10" cy="12" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="52" cy="46" r="5"/><circle cx="12" cy="50" r="5"/><path d="M14 16l10 8M46 14l-10 10M48 42l-12-7M16 46l9-9"/></g></svg>';
+function wordmark(big) { return '<span class="wm' + (big ? ' big' : '') + '"><span class="wm-t">Test</span><span class="wm-g">Gen</span></span>'; }
+function devAvatar(cls) { return DEV.photo ? '<img class="avatar ' + (cls || '') + '" src="' + esc(DEV.photo) + '" alt="' + esc(DEV.name) + '">' : '<div class="avatar ' + (cls || '') + '" aria-label="' + esc(DEV.name) + '">' + esc(DEV.initials) + '</div>'; }
+var IC = {
+  phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  li: '<svg viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z" fill="currentColor"/></svg>',
+  web: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+function contactChips(withPhone) {
+  var c = [];
+  if (DEV.site) c.push('<a class="chipl" href="' + esc(DEV.site) + '" target="_blank" rel="noopener">' + IC.web + esc(DEV.siteLabel) + '</a>');
+  if (DEV.email) c.push('<a class="chipl" href="mailto:' + esc(DEV.email) + '">' + IC.mail + esc(DEV.email) + '</a>');
+  if (DEV.linkedin) c.push('<a class="chipl" href="' + esc(DEV.linkedin) + '" target="_blank" rel="noopener">' + IC.li + 'LinkedIn profile</a>');
+  if (withPhone && DEV.phone) c.push('<a class="chipl" href="tel:' + esc(DEV.phone.replace(/\s/g, '')) + '">' + IC.phone + esc(DEV.phone) + '</a>');
+  return '<div class="chips2">' + c.join('') + '</div>';
+}
+var GOLD_VINE = '<svg viewBox="0 0 240 300" class="vine" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f3c23e"/><stop offset="1" stop-color="#b07c08"/></linearGradient></defs><path d="M226 0C214 50 168 70 160 120S150 200 100 232 30 270 20 300" fill="none" stroke="url(#gd)" stroke-width="5" stroke-linecap="round"/><path d="M160 120c30-6 50 6 60 26M100 232c-24-12-44-6-58 8" fill="none" stroke="url(#gd)" stroke-width="3" stroke-linecap="round"/><g fill="url(#gd)" stroke="#9a6d06" stroke-width=".7"><path transform="translate(200 30) rotate(150) scale(1)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><path transform="translate(170 90) rotate(200) scale(0.9)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><path transform="translate(178 150) rotate(20) scale(0.9)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><path transform="translate(130 196) rotate(190) scale(0.8)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><path transform="translate(62 262) rotate(160) scale(0.8)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><path transform="translate(210 140) rotate(60) scale(0.7)" d="M0 0C10-10 30-12 42 0 30 12 10 10 0 0z"/><g transform="translate(186 62) scale(1.25) rotate(10)"><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(288)"/><circle r="7" fill="#fff4c2" stroke="#b8860b"/><circle r="3" fill="#c9940f" stroke="none"/></g><g transform="translate(222 150) scale(0.9) rotate(30)"><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(288)"/><circle r="7" fill="#fff4c2" stroke="#b8860b"/><circle r="3" fill="#c9940f" stroke="none"/></g><g transform="translate(118 214) scale(1.05) rotate(0)"><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(288)"/><circle r="7" fill="#fff4c2" stroke="#b8860b"/><circle r="3" fill="#c9940f" stroke="none"/></g><g transform="translate(40 244) scale(0.75) rotate(20)"><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="9" ry="15" transform="rotate(288)"/><circle r="7" fill="#fff4c2" stroke="#b8860b"/><circle r="3" fill="#c9940f" stroke="none"/></g></g></svg>';
+function devCard() {
+  return '<div class="devcard">' + GOLD_VINE + '<div class="devphoto">' + devAvatar('lg') + '</div><div class="devinfo"><div class="devlbl">Designed and developed by</div><h3>' + esc(DEV.name) + '</h3>' +
+    '<div class="devrole">Creator of TestGen - ' + esc(DEV.role) + '</div><div class="devschool">' + esc(DEV.school) + '</div>' +
+    '<div class="devtags">' + DEV.extra.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' + contactChips() + '</div></div>';
+}
+function footerHTML() {
+  return '<div class="fcard">' + GOLD_VINE +
+    '<div class="ftop">' + devAvatar('md') + '<div><div class="fname">' + esc(DEV.name) + '</div><div class="frole">Creator of TestGen</div></div></div>' +
+    contactChips(false) + '<div class="fline"></div>' +
+    '<div class="fbot"><span>&copy; ' + new Date().getFullYear() + ' TestGen. ' + esc(DEV.tagline) + '</span></div></div>';
+}
+
+/* ===== SHARED CORE (used by the web page and by the Apps Script backend) ===== */
+var BLOOM = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'];
+var QTYPES = { mcq: 'MCQ', tf: 'True/False', fill: 'Fill in the blank', sa: 'Short answer', lq: 'Long answer' };
+
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[“”"'‘’.,;:!?()\[\]{}]/g, ' ')
+    .replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function lev(a, b) {
+  var m = a.length, n = b.length, i, j, d = [];
+  for (i = 0; i <= m; i++) { d[i] = [i]; }
+  for (j = 1; j <= n; j++) { d[0][j] = j; }
+  for (i = 1; i <= m; i++) {
+    for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return d[m][n];
+}
+function fillMatch(given, ans) {
+  var g = norm(given), a = norm(ans);
+  if (!g) return false;
+  if (g === a) return true;
+  return a.length >= 6 && lev(g, a) <= 1;
+}
+function kwCoverage(text, keywords) {
+  var t = ' ' + norm(text) + ' ', hit = 0, total = 0;
+  (keywords || []).forEach(function (k) {
+    var kk = norm(k); if (!kk) return;
+    total++;
+    var stem = kk.length > 5 ? kk.slice(0, kk.length - 2) : kk;
+    if (t.indexOf(stem) > -1) hit++;
+  });
+  return total ? hit / total : 0;
+}
+
+function gradeAttempt(test, answers) {
+  var perQ = [], score = 0, max = 0;
+  test.questions.forEach(function (q) {
+    var a = answers[q.id], m = 0, correct = false, auto = false, mx = Number(q.marks) || 1;
+    var blank = (a === undefined || a === null || String(a).trim() === '');
+    if (q.type === 'mcq') {
+      correct = !blank && Number(a) === q.answer; m = correct ? mx : 0;
+    } else if (q.type === 'tf') {
+      var av = (a === true || a === 'true') ? true : ((a === false || a === 'false') ? false : null);
+      correct = av !== null && av === q.answer; m = correct ? mx : 0;
+    } else if (q.type === 'fill') {
+      correct = !blank && fillMatch(a, q.answer); m = correct ? mx : 0;
+    } else {
+      auto = true;
+      var words = blank ? 0 : String(a).trim().split(/\s+/).length;
+      var frac = Math.min(1, kwCoverage(a || '', q.keywords || []) / 0.7);
+      if (words < (q.type === 'lq' ? 25 : 4)) frac = frac * 0.5;
+      if (!words) frac = 0;
+      m = Math.round(frac * mx * 2) / 2;
+      correct = m >= mx * 0.6;
+    }
+    perQ.push({ qid: q.id, type: q.type, bloom: q.bloom, topic: q.topic || '', marks: m, max: mx, correct: correct, auto: auto, answered: !blank });
+    score += m; max += mx;
+  });
+  return { perQ: perQ, score: score, max: max };
+}
+
+function stripQ(q) {
+  var o = { id: q.id, type: q.type, marks: q.marks, stem: q.stem };
+  if (q.type === 'mcq') o.options = q.options;
+  return o;
+}
+function reviewQ(q, att) {
+  return { id: q.id, type: q.type, stem: q.stem, options: q.options || null, answer: q.answer, model: q.model || '', given: att.answers ? att.answers[q.id] : undefined };
+}
+function publicResult(test, att) {
+  return {
+    score: att.score, max: att.max, perQ: att.perQ, name: att.name, details: att.details || null, submittedAt: att.submittedAt, timeSec: att.timeSec,
+    review: test.showResults ? test.questions.map(function (q) { return reviewQ(q, att); }) : null
+  };
+}
+function genCode() {
+  var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '';
+  for (var i = 0; i < 6; i++) s += c.charAt(Math.floor(Math.random() * c.length));
+  return s;
+}
+function testSummary(t, atts) {
+  var tm = 0, sum = 0, last = ''; t.questions.forEach(function (q) { tm += Number(q.marks) || 0; });
+  atts = atts || [];
+  atts.forEach(function (a) { sum += a.max ? a.score / a.max * 100 : 0; if (String(a.submittedAt) > last) last = a.submittedAt; });
+  return { code: t.code, title: t.title, subject: t.subject, cls: t.cls, created: t.created, open: t.open !== false,
+    questionCount: t.questions.length, totalMarks: tm, attempts: atts.length, avg: atts.length ? Math.round(sum / atts.length * 10) / 10 : null, lastAt: last };
+}
+function cleanDetails(d, fallbackName) {
+  d = d || {};
+  return { name: String(d.name || fallbackName || '').trim().slice(0, 80), cls: String(d.cls || '').trim().slice(0, 20),
+    section: String(d.section || '').trim().slice(0, 20), roll: String(d.roll || '').trim().slice(0, 20) };
+}
+function rollKey(a) { var d = a.details || {}; return [d.cls || '', d.section || '', ('000000' + (parseInt(d.roll, 10) || 0)).slice(-6), d.roll || '', a.name || ''].join('|'); }
+/* score sheet shared by the page (CSV, table) and the backend (auto email, Google Sheet tab) */
+function scoreSheet(test, attempts) {
+  var A = attempts.filter(function (a) { return a.submitted; }).sort(function (x, y) { return rollKey(x) < rollKey(y) ? -1 : 1; });
+  var ranked = A.slice().sort(function (x, y) { return y.score - x.score; });
+  var head = ['Roll No', 'Name', 'Class', 'Section', 'Email', 'Score', 'Max', 'Percent', 'Rank', 'Time (min)', 'Submitted'];
+  test.questions.forEach(function (q, i) { head.push('Q' + (i + 1) + ' (' + q.marks + ')'); });
+  var rows = A.map(function (a) {
+    var d = a.details || {}, r = [d.roll || '', d.name || a.name || '', d.cls || '', d.section || '', a.email, a.score, a.max,
+      a.max ? Math.round(a.score / a.max * 1000) / 10 : 0, ranked.indexOf(a) + 1, Math.round((a.timeSec || 0) / 6) / 10, a.submittedAt || ''];
+    test.questions.forEach(function (q) { var p = (a.perQ || []).filter(function (x) { return x.qid === q.id; })[0]; r.push(p ? p.marks : ''); });
+    return r;
+  });
+  return { head: head, rows: rows };
+}
+function toCSV(sheet) {
+  return '\ufeff' + [sheet.head].concat(sheet.rows).map(function (r) {
+    return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',');
+  }).join('\n');
+}
+
+/* store interface: getTest(code)->{owner,test}|null, saveTest(code,owner,test), listTests(owner)->[{test,attempts}],
+   findAttempt(code,email), allAttempts(code), putAttempt(code,att), deleteTest(code) */
+function handle(req, user, store, hooks) {
+  var A = req.action, rec, t, att, i;
+  if (A === 'saveTest') {
+    t = req.test;
+    if (!t || !t.questions || !t.questions.length) throw new Error('Test has no questions');
+    var code = t.code;
+    if (code) { rec = store.getTest(code); if (rec && rec.owner !== user.email) code = ''; }
+    if (!code) { do { code = genCode(); } while (store.getTest(code)); }
+    t.code = code; t.owner = user.email; t.created = t.created || new Date().toISOString(); if (t.open === undefined) t.open = true;
+    store.saveTest(code, user.email, t);
+    return { code: code };
+  }
+  if (A === 'listTests') {
+    return { tests: store.listTests(user.email).map(function (r) { return testSummary(r.test, r.atts); }) };
+  }
+  if (A === 'testInfo') {
+    rec = store.getTest(String(req.code || '').toUpperCase());
+    if (!rec) throw new Error('Test code not found. Please check the code.');
+    t = rec.test; att = store.findAttempt(t.code, user.email);
+    var tm = 0; t.questions.forEach(function (q) { tm += Number(q.marks) || 0; });
+    return { code: t.code, title: t.title, subject: t.subject, cls: t.cls, duration: t.duration, instructions: t.instructions || '',
+      questionCount: t.questions.length, totalMarks: tm, open: t.open !== false, attempted: !!(att && att.submitted), started: !!att, details: att ? att.details || null : null };
+  }
+  if (A === 'getTest') {
+    rec = store.getTest(String(req.code || '').toUpperCase());
+    if (!rec) throw new Error('Test code not found. Please check the code.');
+    t = rec.test;
+    att = store.findAttempt(t.code, user.email);
+    if (att && att.submitted) return { attempted: true, title: t.title, result: publicResult(t, att) };
+    if (t.open === false) throw new Error('This test is closed by the teacher.');
+    if (!att) {
+      var dd = cleanDetails(req.details, req.name || user.name);
+      if (!dd.name || !dd.cls || !dd.section || !dd.roll) throw new Error('Please fill your name, class, section and roll number.');
+      att = { code: t.code, email: user.email, name: dd.name, details: dd, startedAt: new Date().toISOString(), submitted: false };
+      store.putAttempt(t.code, att);
+    } else if (req.details) { att.details = cleanDetails(req.details, att.name); att.name = att.details.name || att.name; store.putAttempt(t.code, att); }
+    var tot = 0; t.questions.forEach(function (q) { tot += Number(q.marks) || 0; });
+    return {
+      meta: { code: t.code, title: t.title, subject: t.subject, cls: t.cls, duration: t.duration, instructions: t.instructions || '', shuffle: !!t.shuffle, totalMarks: tot },
+      questions: t.questions.map(stripQ), startedAt: att.startedAt, serverNow: new Date().toISOString(), name: att.name, details: att.details || null
+    };
+  }
+  if (A === 'submit') {
+    rec = store.getTest(String(req.code || '').toUpperCase());
+    if (!rec) throw new Error('Test not found');
+    t = rec.test;
+    att = store.findAttempt(t.code, user.email);
+    if (!att) throw new Error('Attempt not started');
+    if (att.submitted) throw new Error('Already submitted');
+    var g = gradeAttempt(t, req.answers || {});
+    if (req.details) att.details = cleanDetails(req.details, att.name);
+    att.name = (att.details && att.details.name) || req.name || att.name || user.name || user.email;
+    att.submitted = true; att.submittedAt = new Date().toISOString();
+    att.timeSec = Math.max(0, Math.round((new Date(att.submittedAt) - new Date(att.startedAt)) / 1000));
+    att.answers = req.answers || {}; att.perQ = g.perQ; att.score = g.score; att.max = g.max;
+    store.putAttempt(t.code, att);
+    if (hooks && hooks.onSubmit) { try { hooks.onSubmit(t, att, rec.owner, store); } catch (e) { } }
+    return { result: publicResult(t, att) };
+  }
+  if (A === 'getResults') {
+    rec = store.getTest(String(req.code || '').toUpperCase());
+    if (!rec) throw new Error('Test not found');
+    if (rec.owner !== user.email) throw new Error('Not your test');
+    return { test: rec.test, attempts: store.allAttempts(rec.test.code).filter(function (a) { return a.submitted; }) };
+  }
+  if (A === 'setMarks') {
+    rec = store.getTest(req.code);
+    if (!rec || rec.owner !== user.email) throw new Error('Not your test');
+    att = store.findAttempt(req.code, String(req.email || '').toLowerCase());
+    if (!att || !att.submitted) throw new Error('Attempt not found');
+    var sc = 0;
+    att.perQ.forEach(function (p) {
+      if (p.qid === req.qid) { p.marks = Math.max(0, Math.min(p.max, Number(req.marks) || 0)); p.correct = p.marks >= p.max * 0.6; p.auto = false; }
+      sc += p.marks;
+    });
+    att.score = sc; store.putAttempt(req.code, att);
+    return { ok: true, score: sc };
+  }
+  if (A === 'setOpen') {
+    rec = store.getTest(req.code);
+    if (!rec || rec.owner !== user.email) throw new Error('Not your test');
+    rec.test.open = !!req.open; store.saveTest(req.code, rec.owner, rec.test);
+    return { ok: true };
+  }
+  if (A === 'emailReport') {
+    rec = store.getTest(String(req.code || '').toUpperCase());
+    if (!rec || rec.owner !== user.email) throw new Error('Not your test');
+    if (!hooks || !hooks.emailReport) throw new Error('Email needs the Google backend. Set up Code.gs first (see Settings).');
+    hooks.emailReport(rec.test, store.allAttempts(rec.test.code), user.email, String(req.html || ''), store);
+    return { ok: true, to: user.email };
+  }
+  if (A === 'deleteTest') {
+    rec = store.getTest(req.code);
+    if (!rec || rec.owner !== user.email) throw new Error('Not your test');
+    store.deleteTest(req.code);
+    return { ok: true };
+  }
+  throw new Error('Unknown action');
+}
+/* ===== END SHARED CORE ===== */
+
+/* ===== OFFLINE QUESTION ENGINE (no API, no cost) ===== */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function rpick(arr, rng) { return arr[Math.floor(rng() * arr.length)]; }
+function rshuffle(arr, rng) {
+  var a = arr.slice(), i, j, t;
+  for (i = a.length - 1; i > 0; i--) { j = Math.floor(rng() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+var STOP = new Set(('a an the and or but if then else when while of at by for with about against between into through during before after above below to from up down in out on off over under again further once here there all any both each few more most other some such no nor not only own same so than too very can will just don should now is are was were be been being have has had having do does did doing this that these those it its they them their he him his she her we you your i me my our what which who whom whose why how also may might must shall would could one two three first second many much even also however therefore thus because although though like called known make made use used using called says said between within without per via among whether either neither since until upon ' +
+  'का के की में है हैं और से को पर यह वह था थी थे एक कि भी तो ने कर हो जो ही इस उस लिए तथा या जिस जिसके जिसकी जिसमें जिससे द्वारा करते करता करती करना करने करके होती होता होते होना होने हुए हुआ हुई गया गई गए साथ बाद पहले कुछ सभी सब अपना अपने अपनी उनके उनकी उसके उसकी इसके इसकी इसमें उसमें यदि जब तब कहा बहुत नहीं सकता सकते सकती रहा रही रहे वाले वाली वाला किया किए किसी कोई कई ऐसे ऐसा ऐसी वे ये हम आप तुम मैं मुझे उन्हें उन इन अब फिर तक कभी जैसे जैसा लेकिन परंतु किंतु क्योंकि इसलिए अर्थात् हैं वहाँ यहाँ क्या कैसे कब कहाँ').split(' '));
+
+var GENERIC = new Set('prepare grow depend obtain trap contain release open close convert perform control absorb enter lose lost cannot cant process processes present part parts type types kind kinds example examples form forms main mainly place takes taken help helps important importance called found used uses using need needs needed give gives given provide provides provided make makes thing things way ways different various several certain based related group groups called'.split(' '));
+var BAD_SUBJ = /\b(by|of|in|on|at|from|with|for|to|and|or|that|which|who|when|where|because|if|as)\b/i;
+var BAD_DEF_START = /^(important|essential|necessary|used|found|present|released|stored|absorbed|carried|surrounded|mainly|also|not|very|called|known|located|produced|made|done|taken|given|able|usually|often|only|one of)\b/i;
+function cleanupText(raw) {
+  var t = String(raw || '').replace(/\r/g, '').replace(/-\n(?=[a-z])/g, '').replace(/[ \t]+/g, ' ').replace(/ {2,}/g, ' ');
+  var lines = t.split('\n').map(function (l) { return l.trim(); }).filter(function (l) {
+    return !/^(page\s*)?\d{1,3}$/i.test(l) && !/^[^\p{L}\p{N}]{1,6}$/u.test(l);
+  });
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function isHeadingLine(l, prev, next) {
+  var w = l.split(/\s+/).length;
+  if (l.length > 60 || w > 9) return false;
+  if (/[.?!,;]$/.test(l)) return false;
+  if (/^[-•*●▪]/.test(l)) return false;
+  if (!next) return false;
+  if (prev && !/[.?!:।]$/.test(prev)) return false;
+  if (!/^[A-Z0-9ऀ-ॿ]/.test(l)) return false;
+  return true;
+}
+function splitSentences(t) {
+  var parts = t.split(/(?<=[.?!।])\s+(?=["“(]?[A-Z0-9ऀ-ॿ])/), out = [], i;
+  for (i = 0; i < parts.length; i++) {
+    var s = parts[i].trim(); if (!s) continue;
+    if (out.length && /\b(Dr|Mr|Mrs|Ms|St|vs|No|Fig|etc|e\.g|i\.e)\.$/.test(out[out.length - 1])) out[out.length - 1] += ' ' + s;
+    else out.push(s);
+  }
+  return out;
+}
+function tokensOf(s) { return s.match(/[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu) || []; }
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+var reCache = {};
+function termRe(term) {
+  var k = term.toLowerCase();
+  if (!reCache[k]) reCache[k] = new RegExp('(?<![\\p{L}\\p{N}])' + escRe(term) + '(?![\\p{L}\\p{N}])', 'iu');
+  return reCache[k];
+}
+function hasTerm(text, term) { return termRe(term).test(text); }
+function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function lowFirst(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+function clip(s, n) { s = String(s || '').trim(); if (s.length <= n) return s; var c = s.slice(0, n); return c.slice(0, c.lastIndexOf(' ')) + '…'; }
+function stripEnd(s) { return String(s).replace(/[.।]+$/, '').trim(); }
+
+var HI_GENERIC = new Set('प्राप्त उपयोग रूप मुख्य स्वयं द्वारा प्रकार कारण समय तरह बात लोग काम भाग पाए पाया पाई जाने जाता जाती जाते वाले वाली वाला कहते कहा कहलाते सहायता दूसरे दूसरी अन्य विभिन्न कुछ प्रत्येक बनाया बनाई बनाए बनाना बनाने बनाकर रहते रहता रहती लेते लेता लेती देते देता देती सकते'.split(' '));
+var HI_KEEP = new Set('माता दाता भ्राता कविता'.split(' '));
+function badHindi(w) {
+  if (!/[\u0900-\u097F]/.test(w)) return false;
+  if (HI_GENERIC.has(w) || STOP.has(w)) return true;
+  if (HI_KEEP.has(w)) return false;
+  return /(\u0924\u0947|\u0915\u0930|\u093e\u0924\u093e|\u093e\u0924\u0940|\u093e\u0924\u0947|\u0928\u093e|\u0928\u0947|\u0915\u0930\u0915\u0947)$/.test(w);
+}
+function extractTerms(sentences) {
+  var map = {}, total = sentences.length;
+  function add(key, disp, cap, words) {
+    var k = key.toLowerCase();
+    if (!map[k]) map[k] = { t: disp, f: 0, cap: cap, words: words, df: 0 };
+    map[k].f++; if (cap) map[k].cap = true; if (cap && /^[A-Z]/.test(disp)) map[k].t = disp;
+  }
+  sentences.forEach(function (s) {
+    var toks = tokensOf(s), seen = {}, i, run = [];
+    function flushRun() {
+      if (run.length) { add(run.join(' '), run.join(' '), true, run.length); }
+      run = [];
+    }
+    for (i = 0; i < toks.length; i++) {
+      var w = toks[i], lw = w.toLowerCase(), latin = /^[A-Za-z]/.test(w);
+      var okLen = latin ? w.length >= 4 : w.length >= 3;
+      var stop = STOP.has(lw) || /^\d+$/.test(w);
+      var isCap = latin && /^[A-Z]/.test(w) && i > 0;
+      if (isCap && !stop && w.length >= 3 && run.length < 3 && (!run.length || run[run.length - 1].toLowerCase() !== lw)) { run.push(w); } else { flushRun(); }
+      if (okLen && !stop && !GENERIC.has(lw) && !badHindi(w) && (isCap || !/(ed|ing)$/.test(lw))) { add(w, latin && !isCap ? lw : w, isCap, 1); seen[lw] = 1; }
+      if (i > 0 && okLen && !stop && !GENERIC.has(lw) && !badHindi(w)) {
+        var pw = toks[i - 1], plw = pw.toLowerCase();
+        if (!STOP.has(plw) && plw !== lw && !GENERIC.has(plw) && !badHindi(pw) && !/^\d+$/.test(pw) && pw.length >= 3) { add(plw + ' ' + lw, (isCap ? pw + ' ' + w : plw + ' ' + lw), isCap && /^[A-Z]/.test(pw), 2); }
+      }
+    }
+    flushRun();
+    Object.keys(seen).forEach(function (k) { if (map[k]) map[k].df++; });
+  });
+  var list = [];
+  Object.keys(map).forEach(function (k) {
+    var m = map[k];
+    if (m.f < 2 && !(m.cap && m.words === 1 && m.t.length >= 5)) return;
+    if (m.words === 1 && m.df > total * 0.4) return;
+    if (m.words === 2 && m.f < 2) return;
+    var score = m.f * (m.cap ? 1.6 : 1) * (m.words === 2 ? 1.5 : 1) * Math.min(1.5, m.t.length / 6);
+    list.push({ t: m.t, kind: m.cap ? 'cap' : 'word', score: score, words: m.words });
+  });
+  list.sort(function (a, b) { return b.score - a.score; });
+  var keep = [];
+  list.forEach(function (c) {
+    if (keep.length >= 120) return;
+    var lc = c.t.toLowerCase(), dup = keep.some(function (k) { var lk = k.t.toLowerCase(); return lk === lc; });
+    if (!dup) keep.push(c);
+  });
+  return keep;
+}
+
+var DEF_RE = /^(?:the |a |an )?([A-Za-z][A-Za-z\- ]{2,40}?)\s+(?:is|are|means|refers to|is called|are called|is known as|are known as|is defined as|can be defined as)\s+(?:the |a |an )?(.{15,})$/i;
+var DEF2_RE = /^(.{15,}?),?\s+(?:is |are )?(?:called|known as|termed)\s+(?:the )?([A-Za-z][A-Za-z\- ]{2,30})\.?$/i;
+function parseDef(s) {
+  var m = s.match(DEF2_RE), subj;
+  if (m) return { term: m[2].trim(), defText: stripEnd(m[1]) };
+  m = s.match(DEF_RE);
+  if (m) {
+    subj = m[1].trim();
+    var d0 = m[2].trim(), fw = d0.split(/\s+/)[0] || '';
+    if (BAD_SUBJ.test(subj) || BAD_DEF_START.test(d0) || /(ed|ly)$/i.test(fw)) return null;
+    if (/^(it|this|that|they|there|he|she|these|those|which|we|you|what|who|when|where|how)\b/i.test(subj)) return null;
+    if (/\b(such as|like|including|for example)\b/i.test(subj) || subj.split(/\s+/).length > 5 || STOP.has(subj.toLowerCase())) return null;
+    return { term: subj, defText: stripEnd(m[2]) };
+  }
+  return null;
+}
+
+function buildBank(raw) {
+  var text = cleanupText(raw);
+  if (text.length < 120) return { error: 'Not enough readable text found. Please upload clearer pages or paste the chapter text.' };
+  var lines = text.split('\n'), secs = [], cur = { heading: '', buf: [] }, i;
+  function flush() {
+    var joined = cur.buf.join(' ').replace(/\s+/g, ' ').trim();
+    if (joined) secs.push({ heading: cur.heading, sents: splitSentences(joined) });
+  }
+  for (i = 0; i < lines.length; i++) {
+    var l = lines[i]; if (!l) continue;
+    var nx = '', jj = i + 1; while (jj < lines.length && !lines[jj]) jj++; nx = lines[jj] || '';
+    if (isHeadingLine(l, lines[i - 1] || '', nx)) { flush(); cur = { heading: l.replace(/:$/, ''), buf: [] }; }
+    else cur.buf.push(l);
+  }
+  flush();
+  var split = [];
+  secs.forEach(function (s) {
+    if (s.sents.length > 14) {
+      var n = Math.ceil(s.sents.length / 10), per = Math.ceil(s.sents.length / n), k;
+      for (k = 0; k < n; k++) split.push({ heading: s.heading, sents: s.sents.slice(k * per, (k + 1) * per), part: k + 1, parts: n });
+    } else split.push(s);
+  });
+  secs = split;
+  var all = []; secs.forEach(function (s) { s.sents.forEach(function (x) { all.push(x); }); });
+  var pool = extractTerms(all);
+  var facts = [], fid = 0;
+  secs.forEach(function (s, si) {
+    s.sents.forEach(function (sent, j) {
+      var words = tokensOf(sent).length;
+      if (sent.length < 35 || sent.length > 240 || words < 6 || /\?$/.test(sent)) return;
+      if ((sent.match(/\d/g) || []).length > sent.length * 0.25) return;
+      var f = { id: 'f' + (fid++), text: sent, sec: si, idx: j, def: parseDef(sent) };
+      var inTerms = pool.filter(function (p) { return hasTerm(sent, p.t); });
+      f.terms = inTerms.slice(0, 6).map(function (p) { return p.t; });
+      var nums = sent.match(/\b\d+(?:[.,]\d+)?\b/g) || [];
+      f.nums = nums;
+      var term = null, kind = 'none';
+      if (f.def && sent.length < 220) { term = f.def.term; kind = 'def'; }
+      else {
+        var cand = inTerms.filter(function (p) { var m = sent.search(termRe(p.t)); return m > 0; });
+        if (cand.length) { cand.sort(function (a, b) { return b.score - a.score; }); term = cand[0].t; kind = cand[0].kind; }
+        else if (nums.length) { term = nums[0]; kind = 'num'; }
+      }
+      if (term) { var m2 = sent.match(termRe(term)); if (m2) term = m2[0]; else if (kind !== 'num') { term = null; kind = 'none'; } }
+      f.term = term; f.kind = kind;
+      f.score = 1 + (f.def ? 3 : 0) + Math.min(3, f.terms.length) + (nums.length ? 1 : 0) +
+        (/because|therefore|due to|so that|results in|leads to|called|known as|important|main/i.test(sent) ? 1 : 0) + (term ? 1 : 0);
+      facts.push(f);
+    });
+  });
+  if (facts.length < 4) return { error: 'The text is too short to build a test. Add more chapter content.' };
+  secs.forEach(function (s, si) {
+    if (s.heading) { s.label = s.heading + (s.parts > 1 ? ' (part ' + s.part + ')' : ''); return; }
+    var freq = {};
+    facts.filter(function (f) { return f.sec === si; }).forEach(function (f) { f.terms.forEach(function (t) { freq[t] = (freq[t] || 0) + 1; }); });
+    var best = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; })[0];
+    s.label = best ? capFirst(best) : 'Part ' + (si + 1);
+  });
+  var byId = {}; facts.forEach(function (f) { byId[f.id] = f; });
+  var lat = (text.match(/[A-Za-z]/g) || []).length, dev = (text.match(/[\u0900-\u097F]/g) || []).length;
+  return { hi: dev > lat, text: text.slice(0, 60000), secs: secs.map(function (s) { return { heading: s.heading, label: s.label, sents: s.sents }; }), facts: facts, factsById: byId, pool: pool };
+}
+function rehydrateBank(b) {
+  if (!b || !b.facts) return b;
+  b.factsById = {}; b.facts.forEach(function (f) { b.factsById[f.id] = f; });
+  return b;
+}
+
+/* ---------- distractors ---------- */
+function isNum(t) { return /^\d+(?:[.,]\d+)?$/.test(String(t)); }
+function numVariants(t, n, rng) {
+  var s = String(t), dec = (s.split(/[.,]/)[1] || '').length, v = parseFloat(s.replace(',', '.')), steps, out = [], tries = 0;
+  var a = Math.abs(v);
+  steps = a < 20 ? [1, 2, 3, 4, 5] : a < 200 ? [2, 5, 10, 15, 20] : a < 3000 ? [1, 5, 10, 50, 100] : [10, 100, 500, 1000];
+  while (out.length < n && tries++ < 60) {
+    var d = rpick(steps, rng) * (rng() < 0.5 ? -1 : 1), r = v + d;
+    if (r < 0 && v >= 0) continue;
+    var str = r.toFixed(dec); if (str === s || out.indexOf(str) > -1) continue;
+    out.push(str);
+  }
+  return out;
+}
+function distractors(bank, f, n, rng) {
+  var t = f.term; if (!t) return [];
+  if (isNum(t)) return numVariants(t, n, rng);
+  var lt = t.toLowerCase(), isCapT = /^[A-Z]/.test(t);
+  var c = bank.pool.filter(function (p) {
+    var lp = p.t.toLowerCase();
+    return lp !== lt && lt.indexOf(lp) < 0 && lp.indexOf(lt) < 0 && lp.slice(0, 5) !== lt.slice(0, 5) && !hasTerm(f.text, p.t);
+  });
+  c.forEach(function (p) {
+    p._r = (p.kind === (isCapT ? 'cap' : 'word') ? 0 : 5) + Math.abs(p.t.length - t.length) / 6 + (p.words === tokensOf(t).length ? 0 : 2) - p.score * 0.02 + rng() * 4;
+  });
+  c.sort(function (a, b) { return a._r - b._r; });
+  var out = c.slice(0, n * 3), res = [];
+  out = rshuffle(out, rng);
+  out.forEach(function (p) { if (res.length < n) res.push(isCapT ? p.t : (/^[A-Z]/.test(p.t) && !/^[A-Z]{2,}/.test(p.t) ? lowFirst(p.t) : p.t)); });
+  return res;
+}
+function swapTerm(text, term, repl) {
+  var idx = text.search(termRe(term));
+  var out = text.replace(termRe(term), repl);
+  if (idx === 0) out = capFirst(out);
+  var plural = /s$/i.test(repl) && !/(ss|us|is)$/i.test(repl) || /\band\b/i.test(repl);
+  var re = new RegExp('(' + escRe(repl) + ')\\s+(is|are)\\b');
+  return out.replace(re, function (m0, a, v) { return a + ' ' + (plural ? 'are' : 'is'); });
+}
+function blankOut(text, term) { return text.replace(termRe(term), '_____'); }
+
+function finishMCQ(stem, correct, wrongs, rng, extra) {
+  var opts = rshuffle([correct].concat(wrongs), rng);
+  var q = { stem: stem, options: opts, answer: opts.indexOf(correct) };
+  return Object.assign(q, extra || {});
+}
+function uniqueNonEmpty(arr) { var seen = {}, out = []; arr.forEach(function (x) { var k = norm(x); if (k && !seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+
+/* ---------- builders ---------- */
+var LANG_HI = false;
+var HI_T = {"State whether the following is True or False: ": "बताइए कि निम्नलिखित कथन सत्य है या असत्य: ", "Read carefully and decide if this explanation is True or False: ": "ध्यान से पढ़िए और बताइए कि यह व्याख्या सत्य है या असत्य: ", "Using what you have learnt, decide whether this is True or False: ": "अपनी सीख का उपयोग करते हुए बताइए कि यह सत्य है या असत्य: ", "Analyse the relationship stated here and mark True or False: ": "इसमें बताए गए संबंध का विश्लेषण कीजिए और सत्य/असत्य लिखिए: ", "Evaluate the claim and mark it True or False: ": "इस दावे का मूल्यांकन कीजिए और सत्य/असत्य लिखिए: ", "Judge whether this line is suitable for a correct summary (True/False): ": "निर्णय कीजिए कि यह पंक्ति सही सारांश के लिए उपयुक्त है या नहीं (सत्य/असत्य): ", "Fill in the blank: ": "रिक्त स्थान भरिए: ", "Complete the explanation: ": "व्याख्या पूरी कीजिए: ", "Fill in the blank to apply the concept correctly: ": "अवधारणा को सही रूप में लागू करते हुए रिक्त स्थान भरिए: ", "Analyse the sentence and fill in the missing term: ": "वाक्य का विश्लेषण कीजिए और छूटा हुआ शब्द भरिए: ", "Complete the statement so that it is accurate: ": "कथन को इस प्रकार पूरा कीजिए कि वह सही हो जाए: ", "Fill in the missing word to complete this summary line: ": "सारांश की इस पंक्ति को पूरा करने के लिए छूटा हुआ शब्द भरिए: ", "Which term is described as: \"": "किस शब्द का वर्णन इस प्रकार किया गया है: \"", "Choose the correct term to complete the statement: ": "कथन को पूरा करने के लिए सही शब्द चुनिए: ", "Which of the following best explains \"": "कौन-सा विकल्प इसे सबसे अच्छी तरह समझाता है — \"", "Which of the following statements is correct?": "निम्नलिखित में से कौन-सा कथन सही है?", "Choose the option that correctly completes the explanation: ": "व्याख्या को सही ढंग से पूरा करने वाला विकल्प चुनिए: ", "A student is explaining the chapter to a friend and says: \"": "एक विद्यार्थी अपने मित्र को पाठ समझाते हुए कहता है: \"", "\" Which term should the student use to complete the idea correctly?": "\" विचार को सही ढंग से पूरा करने के लिए विद्यार्थी को कौन-सा शब्द प्रयोग करना चाहिए?", "According to the chapter section \"": "पाठ के अंश \"", "\", which": "\" के अनुसार,", "Which": "", " of the following statements is NOT correct?": " निम्नलिखित में से कौन-सा कथन सही नहीं है?", "The incorrect statement is \"": "गलत कथन है: \"", "\". The correct version is: ": "\"। सही कथन है: ", "Analyse the sentence and identify the term that completes it correctly: ": "वाक्य का विश्लेषण कीजिए और उसे सही ढंग से पूरा करने वाला शब्द पहचानिए: ", "A classmate says: \"": "एक सहपाठी कहता है: \"", "\" Which response is most accurate?": "\" कौन-सी प्रतिक्रिया सबसे सही है?", "Incorrect — it should be \"": "गलत — सही शब्द \"", "\" instead of \"": "\" है, न कि \"", "Correct — the statement is accurate as written.": "सही — कथन जैसा लिखा है, वैसा ही सही है।", "The correct statement is: ": "सही कथन है: ", "Evaluate the statement and choose the term that makes it accurate: ": "कथन का मूल्यांकन कीजिए और उसे सही बनाने वाला शब्द चुनिए: ", "You are preparing a revision card": "आप पुनरावृत्ति कार्ड बना रहे हैं", " on \"": " — \"", ". Which statement is accurate enough to include?": "। कौन-सा कथन इसमें शामिल करने योग्य सही है?", "For a revision card, choose the term that completes this line: ": "पुनरावृत्ति कार्ड के लिए इस पंक्ति को पूरा करने वाला शब्द चुनिए: ", "True. ": "सत्य। ", "False. The correct statement is: ": "असत्य। सही कथन है: ", "this topic": "इस विषय", "Define \"": "परिभाषित कीजिए: \"", "What does the chapter say about \"": "\"", "\"? Answer in one or two sentences.": "\" के बारे में पाठ में क्या कहा गया है? एक-दो वाक्यों में उत्तर दीजिए।", "Explain \"": "\"", "\" in your own words.": "\" को अपने शब्दों में समझाइए।", "Give one real-life example where the idea of \"": "\"", "\" can be applied, and explain how.": "\" से जुड़ा दैनिक जीवन का एक उदाहरण दीजिए और समझाइए।", "Distinguish between \"": "\"", "\" and \"": "\" और \"", "\".D": "\" में अंतर स्पष्ट कीजिए।", "Why is \"": "\"", "\" important? Analyse its role in the chapter.": "\" क्यों महत्त्वपूर्ण है? पाठ में इसकी भूमिका का विश्लेषण कीजिए।", "\" Do you agree with this statement? Justify your answer.": "\" क्या आप इस कथन से सहमत हैं? अपने उत्तर का कारण दीजिए।", "Compose a short note (3–4 lines) that would help a younger student understand \"": "छोटे विद्यार्थी को \"", "\".C": "\" समझाने के लिए 3-4 पंक्तियों की एक छोटी टिप्पणी लिखिए।", "Write down all that you remember about \"": "\"", "\" from the chapter": "\" के बारे में पाठ", ".W": " से आपको जो कुछ याद है, विस्तार से लिखिए।", "Explain in detail what the chapter says about \"": "\"", "\".E": "\" के बारे में पाठ में क्या बताया गया है? विस्तार से समझाइए।", "Using the ideas of \"": "\"", "\", describe a real-life situation and show how the concept applies. Support your answer with points from the chapter.": "\" की अवधारणा का उपयोग करते हुए दैनिक जीवन की कोई स्थिति बताइए और दिखाइए कि यह कैसे लागू होती है। पाठ के बिंदुओं से अपने उत्तर की पुष्टि कीजिए।", "Analyse \"": "\"", "\" in detail: discuss its main features or causes, how it connects with other ideas in the chapter, and why it matters.": "\" का विस्तार से विश्लेषण कीजिए: इसकी मुख्य विशेषताएँ या कारण, पाठ के अन्य विचारों से इसका संबंध, और इसका महत्त्व।", "Critically evaluate the importance of \"": "\"", "\". Do you agree with the way it is presented in the chapter? Justify with evidence.": "\" के महत्त्व का आलोचनात्मक मूल्यांकन कीजिए। क्या आप पाठ में इसकी प्रस्तुति से सहमत हैं? प्रमाण सहित उत्तर दीजिए।", "Design a short presentation or poster plan on \"": "\"", "\" for your class. List the headings you will use and write the key points for each.": "\" पर अपनी कक्षा के लिए एक छोटी प्रस्तुति या पोस्टर की योजना बनाइए। शीर्षक और प्रत्येक के मुख्य बिंदु लिखिए।"};
+function H(s) { if (LANG_HI && HI_T[s] !== undefined) return HI_T[s]; return /^("\.|\.)[A-Z]$/.test(s) ? s.slice(0, -1) : s; }
+var FRAME = {
+  tf: {
+    Remember: H('State whether the following is True or False: '), Understand: H('Read carefully and decide if this explanation is True or False: '),
+    Apply: H('Using what you have learnt, decide whether this is True or False: '), Analyze: H('Analyse the relationship stated here and mark True or False: '),
+    Evaluate: H('Evaluate the claim and mark it True or False: '), Create: H('Judge whether this line is suitable for a correct summary (True/False): ')
+  },
+  fill: {
+    Remember: H('Fill in the blank: '), Understand: H('Complete the explanation: '), Apply: H('Fill in the blank to apply the concept correctly: '),
+    Analyze: H('Analyse the sentence and fill in the missing term: '), Evaluate: H('Complete the statement so that it is accurate: '),
+    Create: H('Fill in the missing word to complete this summary line: ')
+  }
+};
+function secLabel(bank, f) { return bank.secs[f.sec] ? bank.secs[f.sec].label : ''; }
+function otherFacts(bank, f, pred) { return bank.facts.filter(function (g) { return g.id !== f.id && (!pred || pred(g)); }); }
+
+function clozeMCQ(bank, f, level, rng, stemPrefix) {
+  var D = distractors(bank, f, 3, rng); if (!f.term || D.length < 2) return null;
+  D = uniqueNonEmpty(D).filter(function (x) { return norm(x) !== norm(f.term); });
+  if (D.length < 2) return null;
+  return finishMCQ(stemPrefix + blankOut(f.text, f.term), f.term, D, rng, { model: f.text });
+}
+function variantsFull(bank, f, rng, n) {
+  var D = distractors(bank, f, n, rng); if (!f.term || D.length < n) return null;
+  return D.map(function (d) { return swapTerm(f.text, f.term, d); });
+}
+function buildMCQ(bank, f, level, rng) {
+  var T = f.term, topic = secLabel(bank, f), r = null, i;
+  if (level === 'Remember') {
+    var defs = otherFacts(bank, f, function (g) { return g.def && g.id !== f.id; });
+    if (f.def && defs.length >= 3 && rng() < 0.7) {
+      var ds = rshuffle(defs, rng).slice(0, 3).map(function (g) { return g.def.term; });
+      ds = uniqueNonEmpty(ds).filter(function (x) { return norm(x) !== norm(f.def.term); });
+      if (ds.length >= 3) r = finishMCQ(H('Which term is described as: "') + clip(capFirst(f.def.defText), 170) + '"?', f.def.term, ds, rng, { model: f.text });
+    }
+    if (!r) r = clozeMCQ(bank, f, level, rng, H('Choose the correct term to complete the statement: '));
+  } else if (level === 'Understand') {
+    if (f.def) {
+      var dd = rshuffle(otherFacts(bank, f, function (g) { return g.def; }), rng).slice(0, 3).map(function (g) { return clip(capFirst(g.def.defText), 150); });
+      dd = uniqueNonEmpty(dd);
+      if (dd.length >= 3) r = finishMCQ(H('Which of the following best explains "') + f.def.term + '"?', clip(capFirst(f.def.defText), 150), dd, rng, { model: f.text });
+    }
+    if (!r) {
+      var vs = variantsFull(bank, f, rng, 3);
+      if (vs) r = finishMCQ(H('Which of the following statements is correct?'), f.text, vs, rng, { model: f.text });
+    }
+    if (!r) r = clozeMCQ(bank, f, level, rng, H('Choose the option that correctly completes the explanation: '));
+  } else if (level === 'Apply') {
+    r = clozeMCQ(bank, f, level, rng, H('A student is explaining the chapter to a friend and says: "'));
+    if (r) { r.stem = r.stem + H('" Which term should the student use to complete the idea correctly?'); }
+  } else if (level === 'Analyze') {
+    var same = otherFacts(bank, f, function (g) { return g.sec === f.sec && g.text.length < 200; });
+    var rest = otherFacts(bank, f, function (g) { return g.sec !== f.sec && g.text.length < 200; });
+    var trues = rshuffle(same, rng).concat(rshuffle(rest, rng)).slice(0, 3);
+    var falseS = null;
+    if (T) { var dx = distractors(bank, f, 1, rng); if (dx.length) falseS = swapTerm(f.text, T, dx[0]); }
+    if (trues.length === 3 && falseS) {
+      var tt = trues.map(function (g) { return g.text; });
+      r = finishMCQ((bank.secs[f.sec] && bank.secs[f.sec].heading ? H('According to the chapter section "') + bank.secs[f.sec].heading + H('", which') : H('Which')) + H(' of the following statements is NOT correct?'),
+        falseS, tt, rng, { model: H('The incorrect statement is "') + falseS + H('". The correct version is: ') + f.text });
+    }
+    if (!r) r = clozeMCQ(bank, f, level, rng, H('Analyse the sentence and identify the term that completes it correctly: '));
+  } else if (level === 'Evaluate') {
+    var D3 = T ? distractors(bank, f, 3, rng) : [];
+    if (D3.length === 3) {
+      var claim = swapTerm(f.text, T, D3[0]);
+      r = finishMCQ(H('A classmate says: "') + claim + H('" Which response is most accurate?'),
+        H('Incorrect — it should be "') + T + H('" instead of "') + D3[0] + '".',
+        [H('Incorrect — it should be "') + D3[1] + H('" instead of "') + D3[0] + '".', H('Incorrect — it should be "') + D3[2] + H('" instead of "') + D3[0] + '".', H('Correct — the statement is accurate as written.')], rng,
+        { model: H('The correct statement is: ') + f.text });
+    }
+    if (!r) r = clozeMCQ(bank, f, level, rng, H('Evaluate the statement and choose the term that makes it accurate: '));
+  } else {
+    var vs2 = variantsFull(bank, f, rng, 3);
+    if (vs2) r = finishMCQ(H('You are preparing a revision card') + (topic ? H(' on "') + topic + '"' : '') + H('. Which statement is accurate enough to include?'), f.text, vs2, rng, { model: f.text });
+    if (!r) r = clozeMCQ(bank, f, level, rng, H('For a revision card, choose the term that completes this line: '));
+  }
+  return r;
+}
+function buildTF(bank, f, level, rng) {
+  var truth = rng() < 0.5, stmt = f.text, d = f.term ? distractors(bank, f, 1, rng) : [];
+  if (!truth && d.length) stmt = swapTerm(f.text, f.term, d[0]); else truth = true;
+  return { stem: H(FRAME.tf[level]) + stmt, answer: truth, model: truth ? H('True. ') + f.text : H('False. The correct statement is: ') + f.text };
+}
+function buildFill(bank, f, level, rng) {
+  if (!f.term) return null;
+  return { stem: H(FRAME.fill[level]) + blankOut(f.text, f.term), answer: f.term, model: f.text };
+}
+function kwFrom(bank, text, n) {
+  var cnt = {}, toks = tokensOf(text), out = [];
+  bank.pool.forEach(function (p) { if (hasTerm(text, p.t)) out.push(p.t); });
+  out = out.slice(0, n);
+  if (out.length < Math.min(5, n)) {
+    toks.forEach(function (w) { var lw = w.toLowerCase(); if (!STOP.has(lw) && w.length >= 5) cnt[lw] = (cnt[lw] || 0) + 1; });
+    Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).forEach(function (w) { if (out.length < n && out.map(function (x) { return x.toLowerCase(); }).indexOf(w) < 0) out.push(w); });
+  }
+  return out;
+}
+function buildSA(bank, f, level, rng) {
+  var T = f.term || secLabel(bank, f) || H('this topic'), sec = bank.secs[f.sec], next = sec.sents[f.idx + 1] || sec.sents[f.idx - 1] || '';
+  var model = f.text + (next && next !== f.text ? ' ' + next : ''), stem;
+  switch (level) {
+    case 'Remember': stem = f.def ? H('Define "') + f.def.term + '".' : H('What does the chapter say about "') + T + H('"? Answer in one or two sentences.'); if (f.def) model = f.text; break;
+    case 'Understand': stem = H('Explain "') + T + H('" in your own words.'); break;
+    case 'Apply': stem = H('Give one real-life example where the idea of "') + T + H('" can be applied, and explain how.'); break;
+    case 'Analyze': {
+      var g = otherFacts(bank, f, function (x) { return x.sec === f.sec && x.term && norm(x.term) !== norm(T); })[0];
+      if (g) { stem = H('Distinguish between "') + T + H('" and "') + g.term + H('".D'); model = f.text + ' ' + g.text; }
+      else stem = H('Why is "') + T + H('" important? Analyse its role in the chapter.');
+      break;
+    }
+    case 'Evaluate': stem = '"' + clip(f.text, 200) + H('" Do you agree with this statement? Justify your answer.'); break;
+    default: stem = H('Compose a short note (3–4 lines) that would help a younger student understand "') + T + H('".C');
+  }
+  return { stem: stem, model: model, keywords: kwFrom(bank, model, 8), answer: null };
+}
+function buildLQ(bank, f, level, rng) {
+  var T = f.term || secLabel(bank, f) || H('this topic'), sec = bank.secs[f.sec], s0 = Math.max(0, f.idx - 1);
+  var model = sec.sents.slice(s0, s0 + 6).join(' '), lab = secLabel(bank, f), stem;
+  switch (level) {
+    case 'Remember': stem = H('Write down all that you remember about "') + T + H('" from the chapter') + (lab ? ' "' + lab + '"' : '') + H('.W'); break;
+    case 'Understand': stem = H('Explain in detail what the chapter says about "') + T + H('".E'); break;
+    case 'Apply': stem = H('Using the ideas of "') + T + H('", describe a real-life situation and show how the concept applies. Support your answer with points from the chapter.'); break;
+    case 'Analyze': stem = H('Analyse "') + T + H('" in detail: discuss its main features or causes, how it connects with other ideas in the chapter, and why it matters.'); break;
+    case 'Evaluate': stem = H('Critically evaluate the importance of "') + T + H('". Do you agree with the way it is presented in the chapter? Justify with evidence.'); break;
+    default: stem = H('Design a short presentation or poster plan on "') + T + H('" for your class. List the headings you will use and write the key points for each.');
+  }
+  return { stem: stem, model: model, keywords: kwFrom(bank, model, 10), answer: null };
+}
+function buildByType(bank, type, f, level, rng) {
+  LANG_HI = !!bank.hi;
+  var b = null;
+  if (type === 'mcq') b = buildMCQ(bank, f, level, rng);
+  else if (type === 'tf') b = buildTF(bank, f, level, rng);
+  else if (type === 'fill') b = buildFill(bank, f, level, rng);
+  else if (type === 'sa') b = buildSA(bank, f, level, rng);
+  else if (type === 'lq') b = buildLQ(bank, f, level, rng);
+  if (!b) return null;
+  b.topic = secLabel(bank, f); b.term = f.term || ''; b.src = f.id;
+  return b;
+}
+
+/* ---------- selection ---------- */
+var MIX = {
+  mcq: ['Remember', 'Understand', 'Apply', 'Analyze', 'Remember', 'Understand', 'Evaluate', 'Analyze'],
+  tf: ['Remember', 'Understand', 'Remember', 'Analyze', 'Understand', 'Apply'],
+  fill: ['Remember', 'Remember', 'Understand', 'Apply'],
+  sa: ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'],
+  lq: ['Understand', 'Apply', 'Analyze', 'Evaluate', 'Create']
+};
+function orderFacts(bank, rng) {
+  var groups = {};
+  bank.facts.forEach(function (f) { (groups[f.sec] = groups[f.sec] || []).push(f); });
+  var keys = Object.keys(groups);
+  keys.forEach(function (k) { groups[k].sort(function (a, b) { return (b.score + rng() * 2) - (a.score + rng() * 2); }); });
+  var out = [], more = true, i = 0;
+  keys = rshuffle(keys, rng);
+  while (more) {
+    more = false;
+    keys.forEach(function (k) { if (groups[k][i]) { out.push(groups[k][i]); more = true; } });
+    i++;
+  }
+  return out;
+}
+function makeQ(bank, type, level, f, rng, marks, counter) {
+  var b = buildByType(bank, type, f, level, rng); if (!b) return null;
+  b.id = 'q' + counter + Math.floor(rng() * 1e4).toString(36);
+  b.type = type; b.bloom = level; b.marks = marks;
+  if (type === 'mcq' || type === 'tf' || type === 'fill') b.keywords = undefined;
+  return b;
+}
+function generateTest(bank, spec, seed) {
+  var rng = mulberry32(seed || 1), order = orderFacts(bank, rng), used = {}, qs = [], counter = 1, mixIdx = {};
+  function nextFact(type) {
+    var needTerm = (type === 'mcq' || type === 'fill' || type === 'tf');
+    var pass, i, f;
+    for (pass = 0; pass < 2; pass++) {
+      for (i = 0; i < order.length; i++) {
+        f = order[i];
+        if (used[f.id] && pass === 0) continue;
+        if (needTerm && !f.term) continue;
+        if (type === 'lq' && bank.secs[f.sec].sents.length < 3 && pass === 0) continue;
+        return f;
+      }
+    }
+    return order[0];
+  }
+  ['mcq', 'tf', 'fill', 'sa', 'lq'].forEach(function (type) {
+    var row = spec.types[type]; if (!row || !row.count) return;
+    var k, made = 0, guard = 0;
+    for (k = 0; k < row.count && guard < row.count * 12; k++) {
+      mixIdx[type] = (mixIdx[type] || 0) + 1;
+      var level = (spec.level && spec.level !== 'mix') ? spec.level : MIX[type][(mixIdx[type] - 1) % MIX[type].length];
+      var f = nextFact(type), q = null, tries = 0;
+      while (!q && tries < 14) {
+        q = makeQ(bank, type, level, f, rng, row.marks, counter);
+        if (!q) { used[f.id] = true; f = nextFact(type); }
+        tries++;
+      }
+      guard += tries;
+      if (q) { used[f.id] = true; qs.push(q); counter++; made++; }
+    }
+  });
+  return qs;
+}
+function reframeQ(bank, q, level, seed) {
+  var f = bank.factsById[q.src]; if (!f) return null;
+  var b = buildByType(bank, q.type, f, level, mulberry32(seed || Date.now())); if (!b) return null;
+  var out = Object.assign({}, q, b); out.id = q.id; out.type = q.type; out.marks = q.marks; out.bloom = level;
+  if (q.type === 'mcq' || q.type === 'tf' || q.type === 'fill') delete out.keywords;
+  return out;
+}
+function replaceQ(bank, q, usedSrc, seed) {
+  var rng = mulberry32(seed || Date.now()), order = orderFacts(bank, rng), i, f, b;
+  var cands = order.filter(function (x) { return !usedSrc[x.id] && (q.type === 'sa' || q.type === 'lq' || x.term); });
+  if (!cands.length) cands = order.filter(function (x) { return x.id !== q.src && (q.type === 'sa' || q.type === 'lq' || x.term); });
+  for (i = 0; i < cands.length; i++) {
+    f = cands[i]; b = buildByType(bank, q.type, f, q.bloom, rng);
+    if (b) { var out = Object.assign({}, q, b); out.id = q.id; out.type = q.type; out.marks = q.marks; out.bloom = q.bloom; if (q.type !== 'sa' && q.type !== 'lq') delete out.keywords; return out; }
+  }
+  return null;
+}
+/* ===== END ENGINE ===== */
+
+/* ===== ANALYSIS + FEEDBACK (runs in the browser) ===== */
+function r1(x) { return Math.round(x * 10) / 10; }
+function pctOf(a, b) { return b ? r1(a / b * 100) : 0; }
+function bandOf(p) { return p >= 85 ? 'Outstanding' : p >= 70 ? 'Strong' : p >= 55 ? 'Good' : p >= 40 ? 'Developing' : 'Needs support'; }
+function addAgg(map, key, p) { var m = map[key] = map[key] || { got: 0, max: 0, n: 0 }; m.got += p.marks; m.max += p.max; m.n++; }
+function pctMap(map) { var o = {}; Object.keys(map).forEach(function (k) { o[k] = { pct: pctOf(map[k].got, map[k].max), got: map[k].got, max: map[k].max, n: map[k].n }; }); return o; }
+function summarizePerQ(perQ) {
+  var b = {}, t = {}, ty = {}, un = 0;
+  perQ.forEach(function (p) { addAgg(b, p.bloom, p); addAgg(t, p.topic || 'General', p); addAgg(ty, p.type, p); if (!p.answered) un++; });
+  return { bloom: pctMap(b), topic: pctMap(t), type: pctMap(ty), unanswered: un, total: perQ.length };
+}
+var TIP_STUDENT = {
+  Remember: 'Use flashcards and short daily quizzes to remember key terms and facts.',
+  Understand: 'After reading, close the book and explain each idea aloud in your own words; draw a mind map.',
+  Apply: 'Solve extra examples and link each concept to something from daily life.',
+  Analyze: 'Practise compare-and-contrast tables and keep asking "why" and "how" about each idea.',
+  Evaluate: 'Practise giving an opinion with a reason and evidence from the chapter ("I agree because...").',
+  Create: 'Try designing your own questions, posters or short summaries on the chapter.'
+};
+var TIP_TEACHER = {
+  Remember: 'Add quick retrieval practice (starter quizzes, flashcards, word wall) and spaced revision of key terms.',
+  Understand: 'Ask students to explain ideas in their own words (think-pair-share, teach-back, concept maps) before moving on.',
+  Apply: 'Include worked examples and real-life scenario tasks; move from guided to independent practice.',
+  Analyze: 'Use compare/contrast organisers and cause-effect chains with "why/how" questioning; model your thinking aloud.',
+  Evaluate: 'Use claim-evidence-reasoning routines, error-spotting and short debates with a simple rubric.',
+  Create: 'Add small design tasks (poster, model, writing own questions) with clear success criteria.'
+};
+function listNames(arr, n) { return arr.slice(0, n).join(', '); }
+function lowKeys(map, below, minN) { return Object.keys(map).filter(function (k) { return map[k].pct < below && map[k].n >= (minN || 1); }).sort(function (a, b) { return map[a].pct - map[b].pct; }); }
+function highKeys(map, atLeast, minN) { return Object.keys(map).filter(function (k) { return map[k].pct >= atLeast && map[k].n >= (minN || 1); }).sort(function (a, b) { return map[b].pct - map[a].pct; }); }
+
+/* feedback for one student; who = 'you' (student screen) or a name (teacher screen) */
+function studentFeedback(perQ, who) {
+  var s = summarizePerQ(perQ), got = 0, max = 0;
+  perQ.forEach(function (p) { got += p.marks; max += p.max; });
+  var pc = pctOf(got, max), you = who === 'you', subj = you ? 'You' : who, have = you ? 'You have' : who + ' has';
+  var out = { pct: pc, band: bandOf(pc), summary: '', strengths: [], weaknesses: [], suggestions: [] };
+  out.summary = (you ? 'Your' : who + "'s") + ' performance is ' + out.band.toLowerCase() + '. ' +
+    (pc >= 70 ? (you ? 'You understand most of the chapter well.' : 'The student shows good command of the chapter.') :
+      pc >= 40 ? (you ? 'You know the basics and can improve with focused revision.' : 'The student knows the basics and needs focused revision.') :
+        (you ? 'You need to revise the chapter carefully, starting with the key ideas.' : 'The student needs support to revise the key ideas.'));
+  highKeys(s.bloom, 70).slice(0, 3).forEach(function (k) { out.strengths.push((you ? 'Strong at ' : 'Strong at ') + k.toLowerCase() + '-level questions'); });
+  highKeys(s.topic, 75).slice(0, 3).forEach(function (k) { out.strengths.push('Good understanding of "' + k + '"'); });
+  lowKeys(s.bloom, 50).slice(0, 3).forEach(function (k) { out.weaknesses.push('Needs practice with ' + k.toLowerCase() + '-level questions'); out.suggestions.push(TIP_STUDENT[k]); });
+  lowKeys(s.topic, 50).slice(0, 3).forEach(function (k) { out.weaknesses.push('Revisit "' + k + '"'); out.suggestions.push('Re-read "' + k + '", write 5 key points and test yourself without looking.'); });
+  var sub = ['sa', 'lq'].filter(function (t) { return s.type[t] && s.type[t].pct < 50; });
+  if (sub.length) { out.weaknesses.push('Written answers need more detail'); out.suggestions.push('For written answers, use key terms from the chapter and follow point - evidence - explanation.'); }
+  if (s.unanswered > s.total * 0.15) { out.weaknesses.push(s.unanswered + ' question(s) left unanswered'); out.suggestions.push('Practise timed quizzes and attempt every question, starting with the ones you know best.'); }
+  if (!out.strengths.length) out.strengths.push(pc >= 40 ? 'Showing steady effort across question types' : 'Has attempted the test - a good starting point');
+  if (!out.weaknesses.length) out.weaknesses.push('No major weak area found in this test');
+  if (!out.suggestions.length) out.suggestions.push(pc >= 85 ? 'Challenge yourself with higher-order questions: evaluate and create tasks on this chapter.' : 'Keep revising regularly and try a few higher-level questions.');
+  return out;
+}
+
+function analyze(test, attempts) {
+  var A = attempts.filter(function (a) { return a.submitted; }), n = A.length, res = { n: n };
+  if (!n) return res;
+  var pass = Number(test.passPct) || 33;
+  var pcs = A.map(function (a) { return pctOf(a.score, a.max); }), sorted = pcs.slice().sort(function (x, y) { return x - y; });
+  var mean = r1(pcs.reduce(function (s, x) { return s + x; }, 0) / n);
+  var median = n % 2 ? sorted[(n - 1) / 2] : r1((sorted[n / 2 - 1] + sorted[n / 2]) / 2);
+  var sd = r1(Math.sqrt(pcs.reduce(function (s, x) { return s + (x - mean) * (x - mean); }, 0) / n));
+  res.mean = mean; res.median = median; res.sd = sd; res.hi = sorted[n - 1]; res.lo = sorted[0];
+  res.passRate = r1(pcs.filter(function (x) { return x >= pass; }).length / n * 100); res.pass = pass;
+  res.bins = [0, 0, 0, 0, 0]; pcs.forEach(function (x) { res.bins[Math.min(4, Math.floor(x / 20))]++; });
+  var tsec = A.map(function (a) { return a.timeSec || 0; }); res.avgTimeMin = r1(tsec.reduce(function (s, x) { return s + x; }, 0) / n / 60);
+  // per question
+  var order = A.slice().sort(function (a, b) { return b.score - a.score; }), k = Math.max(1, Math.round(n * 0.27));
+  res.questions = test.questions.map(function (q, i) {
+    var rows = A.map(function (a) { return (a.perQ || []).filter(function (p) { return p.qid === q.id; })[0] || { marks: 0, max: q.marks, answered: false }; });
+    var got = 0, max = 0, un = 0; rows.forEach(function (p) { got += p.marks; max += p.max; if (!p.answered) un++; });
+    var pq = max ? got / max : 0, o = { idx: i + 1, q: q, pct: r1(pq * 100), unanswered: un, diff: pq >= 0.8 ? 'Easy' : pq >= 0.4 ? 'Moderate' : 'Difficult', disc: null, wrongTop: null };
+    if (n >= 8) {
+      var up = order.slice(0, k), lo = order.slice(n - k);
+      var f = function (grp) { var s = 0, m = 0; grp.forEach(function (a) { var p = (a.perQ || []).filter(function (x) { return x.qid === q.id; })[0]; if (p) { s += p.marks; m += p.max; } }); return m ? s / m : 0; };
+      o.disc = r1(f(up) - f(lo));
+    }
+    if (q.type === 'mcq') {
+      var cnt = {}; A.forEach(function (a) { var v = a.answers ? a.answers[q.id] : undefined; if (v !== undefined && v !== null && v !== '' && Number(v) !== q.answer) cnt[v] = (cnt[v] || 0) + 1; });
+      var best = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
+      if (best !== undefined) o.wrongTop = { text: q.options[Number(best)], share: r1(cnt[best] / n * 100) };
+    }
+    return o;
+  });
+  var b = {}, t = {}, ty = {}, tot = { objG: 0, objM: 0, subG: 0, subM: 0 }, unans = 0, allq = 0;
+  A.forEach(function (a) {
+    (a.perQ || []).forEach(function (p) {
+      addAgg(b, p.bloom, p); addAgg(t, p.topic || 'General', p); addAgg(ty, p.type, p);
+      if (p.type === 'sa' || p.type === 'lq') { tot.subG += p.marks; tot.subM += p.max; } else { tot.objG += p.marks; tot.objM += p.max; }
+      allq++; if (!p.answered) unans++;
+    });
+  });
+  res.bloom = pctMap(b); res.topic = pctMap(t); res.type = pctMap(ty);
+  res.objPct = tot.objM ? pctOf(tot.objG, tot.objM) : null; res.subPct = tot.subM ? pctOf(tot.subG, tot.subM) : null;
+  res.unansPct = allq ? r1(unans / allq * 100) : 0;
+  var ranked = A.map(function (a) { return a; }).sort(function (x, y) { return y.score - x.score; });
+  res.students = A.map(function (a) {
+    var rank = ranked.indexOf(a) + 1, fb = studentFeedback(a.perQ || [], a.name || a.email);
+    return { att: a, pct: pctOf(a.score, a.max), rank: rank, fb: fb };
+  }).sort(function (x, y) { return y.pct - x.pct; });
+  res.support = res.students.filter(function (s) { return s.pct < 40; }).map(function (s) { return s.att.name || s.att.email; });
+  res.extend = res.students.filter(function (s) { return s.pct >= 85; }).map(function (s) { return s.att.name || s.att.email; });
+  res.feedback = classFeedback(test, res);
+  return res;
+}
+
+function classFeedback(test, a) {
+  var as = [], st = [], wk = [], tt = [], ss = [], mean = a.mean;
+  as.push(a.n + ' student' + (a.n > 1 ? 's' : '') + ' submitted the test. The class average is ' + mean + '% (median ' + a.median + '%), with scores from ' + a.lo + '% to ' + a.hi + '%.');
+  as.push('Overall class performance is ' + bandOf(mean).toLowerCase() + '. ' + a.passRate + '% of students reached the pass mark of ' + a.pass + '%.');
+  if (a.n >= 4) as.push(a.sd >= 20 ? 'Scores are widely spread (SD ' + a.sd + '), which points to mixed readiness - some students are well ahead and some need support.' : a.sd < 10 ? 'Scores are closely grouped (SD ' + a.sd + '), so the class is at a similar level of understanding.' : 'Scores show a moderate spread (SD ' + a.sd + ').');
+  if (a.objPct !== null && a.subPct !== null) as.push('Objective questions average ' + a.objPct + '% while written questions average ' + a.subPct + '%' + (a.objPct - a.subPct > 15 ? ', so students recognise ideas better than they can explain them in writing.' : a.subPct - a.objPct > 15 ? ', so students express ideas well but are missing precise recall.' : '.'));
+  if (a.unansPct > 10) as.push(a.unansPct + '% of all questions were left unanswered, which may indicate time pressure or gaps in confidence.');
+  if (test.duration && a.avgTimeMin) as.push('Students took ' + a.avgTimeMin + ' minutes on average out of ' + test.duration + ' allowed.');
+
+  highKeys(a.bloom, 65, 1).slice(0, 3).forEach(function (k) { st.push('Strong at ' + k.toLowerCase() + '-level questions (' + a.bloom[k].pct + '%).'); });
+  highKeys(a.topic, 65, 1).slice(0, 3).forEach(function (k) { st.push('Good grasp of "' + k + '" (' + a.topic[k].pct + '%).'); });
+  var easy = a.questions.filter(function (q) { return q.diff === 'Easy'; }).map(function (q) { return 'Q' + q.idx; });
+  if (easy.length) st.push('Questions answered well by most students: ' + listNames(easy, 8) + '.');
+  if (!st.length) st.push('No area crossed 65% - the whole chapter needs reinforcement.');
+
+  var wb = lowKeys(a.bloom, 55, 1), wt = lowKeys(a.topic, 55, 1);
+  wb.slice(0, 3).forEach(function (k) { wk.push('Weak at ' + k.toLowerCase() + '-level questions (' + a.bloom[k].pct + '%).'); });
+  wt.slice(0, 4).forEach(function (k) { wk.push('Low scores in "' + k + '" (' + a.topic[k].pct + '%).'); });
+  var hard = a.questions.filter(function (q) { return q.diff === 'Difficult'; });
+  if (hard.length) wk.push('Difficult questions (under 40% correct): ' + listNames(hard.map(function (q) { return 'Q' + q.idx; }), 10) + '.');
+  if (!wk.length) wk.push('No major weak area found - the class performed consistently.');
+
+  wt.slice(0, 3).forEach(function (k) { tt.push('Re-teach "' + k + '": start with a 5-minute recap, a worked example and a short re-check quiz; then reassess with 3 fresh questions.'); });
+  wb.slice(0, 2).forEach(function (k) { tt.push('Build ' + k.toLowerCase() + '-level skills in your lesson plan: ' + TIP_TEACHER[k]); });
+  a.questions.forEach(function (q) {
+    if (a.n >= 5 && q.wrongTop && q.wrongTop.share >= 35 && q.pct < 60) tt.push('Q' + q.idx + ' (' + (q.q.topic || 'topic') + '): ' + q.wrongTop.share + '% chose "' + clip(q.wrongTop.text, 70) + '" - a likely misconception. Address it directly with a contrast example.');
+    if (q.disc !== null && q.disc < 0.1 && q.pct < 70) tt.push('Q' + q.idx + ' does not separate strong and weak students (discrimination ' + q.disc + '). Check its wording before reusing it.');
+  });
+  if (a.subPct !== null && a.subPct < 50) tt.push('Teach answer-writing explicitly: model a point - evidence - explanation answer and give a short checklist of key terms.');
+  if (a.n >= 4 && a.sd >= 20) tt.push('Differentiate the next lessons: tiered tasks, peer tutoring and a small support group for students below 40%.');
+  if (a.unansPct > 10) tt.push('Practise pacing with short timed activities; teach students to attempt easy questions first.');
+  if (mean >= 75) tt.push('The class is ready for extension: add higher-order tasks (evaluate and create) on this chapter.');
+  if (!tt.length) tt.push('Keep the current plan and add one higher-order task on this chapter to stretch the class.');
+
+  wb.slice(0, 3).forEach(function (k) { ss.push(TIP_STUDENT[k]); });
+  wt.slice(0, 3).forEach(function (k) { ss.push('Revise "' + k + '" - write 5 key points and explain them to a friend.'); });
+  if (a.unansPct > 10) ss.push('Attempt every question; start with the ones you know and come back to the rest.');
+  if (!ss.length) ss.push('Keep revising regularly and try a few higher-order questions: why, how and what if.');
+  return { assessment: as, strengths: st, weaknesses: wk, teacher: tt, student: ss };
+}
+/* ===== END ANALYSIS ===== */
+
+/* ===== APP: infrastructure ===== */
+
+var S = { view: 'home', role: '', draft: null, published: null, tests: [], report: null, stu: null, busy: false };
+function $(s, el) { return (el || document).querySelector(s); }
+function $all(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+var toastT;
+function toast(msg, bad) {
+  var t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, bad ? 6000 : 2800);
+}
+var scriptCache = {};
+function loadScript(url) {
+  if (!scriptCache[url]) scriptCache[url] = new Promise(function (res, rej) {
+    var s = document.createElement('script'); s.src = url; s.onload = res; s.onerror = function () { delete scriptCache[url]; rej(new Error('Could not load ' + url.split('/')[2] + '. Check your internet connection.')); };
+    document.head.appendChild(s);
+  });
+  return scriptCache[url];
+}
+function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function fmtDate(iso) { try { return new Date(iso).toLocaleString([], { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso || ''; } }
+function shareLink(code) { return location.href.split('#')[0].split('?')[0] + '?t=' + code; }
+function bar(p, cls) { p = Math.max(0, Math.min(100, p)); return '<div class="bar"><div class="fill ' + (cls || (p >= 70 ? 'g' : p >= 40 ? 'y' : 'r')) + '" style="width:' + p + '%"></div></div>'; }
+
+/* ---------- local demo backend (works with no setup, data stays in this browser) ---------- */
+var Local = {
+  tests: function () { return jget('tg_tests', {}); }, atts: function () { return jget('tg_att', {}); },
+  store: {
+    getTest: function (c) { return Local.tests()[c] || null; },
+    saveTest: function (c, o, t) { var a = Local.tests(); a[c] = { owner: o, test: t }; jset('tg_tests', a); },
+    listTests: function (o) {
+      var a = Local.tests(), at = Local.atts();
+      return Object.keys(a).filter(function (c) { return a[c].owner === o; }).map(function (c) {
+        var m = at[c] || {};
+        return { test: a[c].test, atts: Object.keys(m).map(function (e) { return m[e]; }).filter(function (x) { return x.submitted; }) };
+      });
+    },
+    findAttempt: function (c, e) { return (Local.atts()[c] || {})[e] || null; },
+    allAttempts: function (c) { var m = Local.atts()[c] || {}; return Object.keys(m).map(function (k) { return m[k]; }); },
+    putAttempt: function (c, a) { var at = Local.atts(); (at[c] = at[c] || {})[a.email] = a; jset('tg_att', at); },
+    deleteTest: function (c) { var a = Local.tests(), at = Local.atts(); delete a[c]; delete at[c]; jset('tg_tests', a); jset('tg_att', at); }
+  }
+};
+function api(action, payload) {
+  var u = Auth.user || {};
+  var req = Object.assign({ action: action, token: u.token, email: u.email, name: u.name }, payload || {});
+  if (CONFIG.BACKEND_URL) {
+    return fetch(CONFIG.BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { if (/expired|sign in/i.test(j.error || '')) { Auth.clear(); } throw new Error(j.error || 'Server error'); }
+        return j.data;
+      }, function () { throw new Error('Could not reach the server. Check your internet connection.'); });
+  }
+  return new Promise(function (res, rej) {
+    try { if (!req.email) throw new Error('Please sign in first.'); res(JSON.parse(JSON.stringify(handle(req, { email: String(req.email).toLowerCase(), name: req.name }, Local.store)))); }
+    catch (e) { rej(e); }
+  });
+}
+
+/* ---------- sign in ---------- */
+var Auth = {
+  user: null,
+  load: function () { var u = jget('tg_user', null); if (u && (!u.exp || u.exp > Date.now() + 60000)) this.user = u; else this.user = null; },
+  set: function (u) { this.user = u; jset('tg_user', u); },
+  clear: function () { this.user = null; try { localStorage.removeItem('tg_user'); } catch (e) { } if (window.google && google.accounts) { try { google.accounts.id.disableAutoSelect(); } catch (e) { } } }
+};
+function jwtPayload(t) {
+  var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(decodeURIComponent(atob(p).split('').map(function (c) { return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }).join('')));
+}
+function viewSignin() {
+  var verified = !!(CONFIG.BACKEND_URL && CONFIG.GOOGLE_CLIENT_ID);
+  var who = S.role === 'teacher' ? 'Teacher' : 'Student';
+  var h = '<div class="narrow card"><h2>' + who + ' sign in</h2>';
+  if (verified) {
+    h += '<p class="muted">Sign in with your email account to continue.</p><div id="gbtn" class="gbtn"></div><p id="gerr" class="err"></p>';
+  } else {
+    h += '<p class="muted">Enter your name and email id to continue.</p>' +
+      '<label>Full name<input id="lname" autocomplete="name" value="' + esc((Auth.user || {}).name || '') + '"></label>' +
+      '<label>Email id<input id="lemail" type="email" autocomplete="email" value="' + esc((Auth.user || {}).email || '') + '"></label>' +
+      '<button class="btn pri" data-act="manual-login">Continue</button>' +
+      '<p class="note">' + (CONFIG.BACKEND_URL ? 'Email is not verified until Google sign-in is configured.' : 'Demo mode: data is saved only in this browser.') + '</p>';
+  }
+  return h + '</div>';
+}
+function afterSignin() {
+  loadScript('https://accounts.google.com/gsi/client').then(function () {
+    google.accounts.id.initialize({
+      client_id: CONFIG.GOOGLE_CLIENT_ID, callback: function (resp) {
+        try {
+          var p = jwtPayload(resp.credential);
+          Auth.set({ email: String(p.email).toLowerCase(), name: p.name || p.email, token: resp.credential, exp: p.exp * 1000, verified: true });
+          var f = S.afterAuth; S.afterAuth = null; if (f) f(); else go('home');
+        } catch (e) { $('#gerr').textContent = 'Sign-in failed. Please try again.'; }
+      }
+    });
+    google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+  }).catch(function (e) { var g = $('#gerr'); if (g) g.textContent = e.message; });
+}
+function needAuth(next) {
+  Auth.load();
+  if (Auth.user) { next(); return; }
+  S.afterAuth = next; go('signin');
+}
+
+/* ---------- file reading (OCR + PDF + Word + PowerPoint + text) ---------- */
+var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', PDFW = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+/* OCR runs in the page itself (no Web Worker), so it also works inside previews and embeds that block workers */
+var TCORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/', TDATA = 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/';
+function ocrEngine(lang, st) {
+  if (S.ocr && S.ocr.lang === lang) return Promise.resolve(S.ocr);
+  st('Loading text reader (first time takes a little while)');
+  var coreP = S.tcore || (S.tcore = loadScript(TCORE + 'tesseract-core-simd-lstm.wasm.js').then(function () { return TesseractCore({}); })
+    .catch(function () { S.tcore = null; return loadScript(TCORE + 'tesseract-core-lstm.wasm.js').then(function () { return TesseractCore({}); }); }));
+  return coreP.then(function (M) {
+    var langs = lang.split('+');
+    return Promise.all(langs.map(function (l) {
+      if (S.tlangs && S.tlangs[l]) return null;
+      st('Downloading ' + (l === 'hin' ? 'Hindi' : 'English') + ' language data');
+      return fetch(TDATA + l + '/4.0.0_best_int/' + l + '.traineddata.gz').then(function (r) {
+        if (!r.ok) throw new Error('Could not download language data.');
+        if (window.DecompressionStream) return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+        return loadScript('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js').then(function () { return r.arrayBuffer(); }).then(function (b) { return pako.ungzip(new Uint8Array(b)).buffer; });
+      }).then(function (buf) { M.FS.writeFile('./' + l + '.traineddata', new Uint8Array(buf)); (S.tlangs = S.tlangs || {})[l] = true; });
+    })).then(function () {
+      if (S.ocr && S.ocr.api) { try { S.ocr.api.End(); } catch (e) { } }
+      var api = new M.TessBaseAPI();
+      if (api.Init(null, lang, 1) === -1) throw new Error('Could not start the text reader.');
+      api.SetVariable('tessedit_pageseg_mode', '6');
+      S.ocr = { lang: lang, api: api, M: M };
+      return S.ocr;
+    });
+  });
+}
+function toPngBytes(src) {
+  return new Promise(function (res, rej) {
+    function fromCanvas(cv) { cv.toBlob(function (b) { b.arrayBuffer().then(function (a) { res(new Uint8Array(a)); }, rej); }, 'image/png'); }
+    if (src.getContext) { fromCanvas(src); return; }
+    var url = URL.createObjectURL(src), img = new Image();
+    img.onload = function () {
+      var sc = Math.min(1, 3000 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+      var c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); fromCanvas(cv);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Could not open this image.')); };
+    img.src = url;
+  });
+}
+function ocrSource(src, lang, st) {
+  st = typeof st === 'function' ? st : function () { };
+  return ocrEngine(lang, st).then(function (E) {
+    return toPngBytes(src).then(function (bytes) {
+      st('Reading text from image (the page may pause for a few seconds)');
+      return new Promise(function (res, rej) {
+        setTimeout(function () {
+          try {
+            E.M.FS.writeFile('/input', bytes);
+            if (E.api.SetImageFile(1, 0) === 1) throw new Error('Could not read this image.');
+            var t = E.api.GetUTF8Text(); E.api.Clear(); res(t);
+          } catch (e) { rej(e); }
+        }, 60);
+      });
+    });
+  });
+}
+function itemsToText(items) {
+  var s = '', lastY = null;
+  items.forEach(function (it) {
+    var y = it.transform ? it.transform[5] : 0, h = it.height || 10;
+    if (lastY !== null) { var gap = Math.abs(y - lastY); if (gap > h * 1.9) s += '\n\n'; else if (gap > 2) s += '\n'; }
+    s += it.str + (/\s$/.test(it.str) ? '' : ' '); lastY = y;
+  });
+  return s;
+}
+/* PDFs often carry a broken Hindi text layer: vowel signs detached from letters, letters missing. Detect it and read the page as an image instead. */
+function brokenDeva(t) {
+  var marks = (t.match(/[\u093E-\u094D\u0900-\u0903\u0962\u0963]/g) || []).length;
+  if ((t.match(/[\u0900-\u097F]/g) || []).length < 20) return false;
+  var orphan = (t.match(/(^|[\s\u0964"'\u201c\u2018(\-,.])[\u093E-\u094D\u0900-\u0903\u0962\u0963]/g) || []).length;
+  var words = t.match(/[\u0900-\u097F]+/g) || [], single = words.filter(function (w) { return w.length === 1 && !/[\u0964\u0965]/.test(w); }).length;
+  return (orphan >= 3 && orphan / Math.max(1, marks) > 0.03) || (words.length > 20 && single / words.length > 0.12);
+}
+function pdfExtract(file, lang, st) {
+  return loadScript(PDFJS).then(function () {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFW;
+    /* load the worker code as a normal script so PDF.js runs in the page (no Web Worker needed) */
+    return loadScript(PDFW).then(function () { return file.arrayBuffer(); });
+  }).then(function (buf) { return pdfjsLib.getDocument({ data: buf }).promise; }).then(function (pdf) {
+    var out = '', N = pdf.numPages, p = 0;
+    function next() {
+      if (p >= N) return Promise.resolve(out);
+      p++; st('Page ' + p + ' of ' + N);
+      return pdf.getPage(p).then(function (page) {
+        return page.getTextContent().then(function (tc) {
+          var txt = itemsToText(tc.items);
+          var letters = (txt.match(/[A-Za-z\u0900-\u097F]/g) || []).length, deva = (txt.match(/[\u0900-\u097F]/g) || []).length;
+          var garbled = (/hin/.test(lang) && letters > 0 && deva / letters < (lang === 'hin' ? 0.6 : 0.15)) || brokenDeva(txt);
+          if (txt.replace(/\s/g, '').length >= 40 && !garbled) { out += txt + '\n\n'; return; }
+          if (p > 60) return;
+          var vp = page.getViewport({ scale: 2 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+          return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () {
+            return ocrSource(cv, (deva > 20 && !/hin/.test(lang)) ? lang + '+hin' : lang, function (m) { st('Page ' + p + ' of ' + N + ': ' + m); });
+          }).then(function (t) { out += t + '\n\n'; });
+        });
+      }).then(next);
+    }
+    return next();
+  });
+}
+function pptxExtract(file) {
+  return loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js').then(function () { return JSZip.loadAsync(file); }).then(function (z) {
+    var names = Object.keys(z.files).filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); }).sort(function (a, b) { return parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10); });
+    return Promise.all(names.map(function (n) { return z.files[n].async('string'); })).then(function (xs) {
+      return xs.map(function (x) { return (x.match(/<a:t>[^<]*<\/a:t>/g) || []).map(function (m) { return m.replace(/<[^>]+>/g, ''); }).join('\n'); }).join('\n\n');
+    });
+  });
+}
+function extractFile(file, lang, st) {
+  var n = file.name.toLowerCase(), ty = file.type || '';
+  if (/^image\//.test(ty) || /\.(png|jpe?g|webp|bmp|gif|tiff?)$/.test(n)) { st('Reading image'); return ocrSource(file, lang, st); }
+  if (/pdf/.test(ty) || /\.pdf$/.test(n)) return pdfExtract(file, lang, st);
+  if (/\.docx$/.test(n)) { st('Reading document'); return loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js').then(function () { return file.arrayBuffer(); }).then(function (b) { return mammoth.extractRawText({ arrayBuffer: b }); }).then(function (r) { return r.value; }); }
+  if (/\.pptx$/.test(n)) { st('Reading slides'); return pptxExtract(file); }
+  if (/^text\//.test(ty) || /\.(txt|md|csv|html?|rtf|json)$/.test(n)) { st('Reading text'); return file.text().then(function (t) { return /\.html?$/.test(n) ? t.replace(/<[^>]+>/g, '\n') : t; }); }
+  return Promise.reject(new Error('This file type is not supported. Use images, PDF, Word (.docx), PowerPoint (.pptx) or text.'));
+}
+
+/* ---------- optional AI (teacher's own free Gemini key; off by default) ---------- */
+function aiCfg() { return jget('tg_ai', { key: '', model: 'gemini-flash-latest' }); }
+function gemini(prompt) {
+  var c = aiCfg(); if (!c.key) return Promise.reject(new Error('Add your Gemini key in Settings first.'));
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(c.model || 'gemini-flash-latest') + ':generateContent?key=' + encodeURIComponent(c.key), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.7 } })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.error) throw new Error(j.error.message || 'AI error');
+    var t = (((j.candidates || [])[0] || {}).content || {}).parts; if (!t) throw new Error('AI returned nothing. Try again.');
+    t = t.map(function (p) { return p.text || ''; }).join('').replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '');
+    return JSON.parse(t);
+  });
+}
+function normAI(o, type, cnt) {
+  var bloom = BLOOM.indexOf(o.bloom) > -1 ? o.bloom : 'Understand', q = { id: 'q' + cnt + Math.floor(Math.random() * 1e4).toString(36), type: type, bloom: bloom, marks: Number(o.marks) || 1, stem: String(o.stem || '').trim(), topic: String(o.topic || ''), term: '', srcText: String(o.source || '').slice(0, 600) };
+  if (type === 'mcq') { q.options = (o.options || []).map(String).slice(0, 4); q.answer = Math.max(0, Math.min(q.options.length - 1, Number(o.answer) || 0)); q.model = String(o.explanation || ''); }
+  else if (type === 'tf') { q.answer = o.answer === true || o.answer === 'true'; q.model = String(o.explanation || ''); }
+  else if (type === 'fill') { q.answer = String(o.answer || ''); q.model = String(o.explanation || ''); }
+  else { q.answer = null; q.model = String(o.model || ''); q.keywords = (o.keywords || []).map(String).slice(0, 10); }
+  return q;
+}
+var AI_SHAPE = 'Fields: stem (string); mcq: options (array of exactly 4 strings), answer (index 0-3); tf: answer (true/false); fill: answer (string, the missing word); sa/lq: model (model answer string) and keywords (array of 6-10 important words); all: bloom (one of Remember, Understand, Apply, Analyze, Evaluate, Create), topic (short string), explanation (string, for mcq/tf/fill), source (short quote from the text).';
+function aiGenerate(text, spec) {
+  var plan = [], types = spec.types;
+  Object.keys(types).forEach(function (t) { if (types[t].on && types[t].count > 0) plan.push(types[t].count + ' ' + QTYPES[t] + ' (type "' + t + '", ' + types[t].marks + ' mark(s) each)'); });
+  var lvl = spec.level === 'mix' ? 'Spread questions across Bloom\'s levels (more Remember/Understand, some Apply/Analyze, a few Evaluate/Create for written questions).' : 'Every question must be at the Bloom level "' + spec.level + '".';
+  var prompt = 'You are an expert school teacher. Using ONLY the chapter text below, write a test with: ' + plan.join('; ') + '. ' + lvl +
+    ' Questions must be factually correct, unambiguous, with one clearly correct option and plausible distractors. Return JSON: an array of objects, each with "type" ("mcq","tf","fill","sa","lq") plus fields. ' + AI_SHAPE + '\n\nCHAPTER TEXT:\n' + text.slice(0, 24000);
+  return gemini(prompt).then(function (arr) {
+    if (!Array.isArray(arr)) arr = arr.questions || [];
+    var out = [], cnt = 1;
+    arr.forEach(function (o) { var t = String(o.type || '').toLowerCase(); if (types[t] && types[t].on) { var q = normAI(o, t, cnt++); q.marks = types[t].marks; if (q.stem) out.push(q); } });
+    if (!out.length) throw new Error('AI did not return usable questions.');
+    return out;
+  });
+}
+function windowAround(text, key) {
+  var i = key ? text.toLowerCase().indexOf(String(key).toLowerCase().slice(0, 30)) : -1; if (i < 0) i = 0;
+  return text.slice(Math.max(0, i - 1500), i + 3500);
+}
+function aiReframe(q, level, text) {
+  var cur = { type: q.type, stem: q.stem, options: q.options, answer: q.answer, model: q.model, topic: q.topic };
+  var prompt = 'Rewrite this ' + QTYPES[q.type] + ' question so that it tests the Bloom\'s taxonomy level "' + level + '", on the same topic, using ONLY the chapter excerpt. Change the stem and (for mcq) all options accordingly. Return ONE JSON object. ' + AI_SHAPE + '\n\nCURRENT QUESTION: ' + JSON.stringify(cur) + '\n\nCHAPTER EXCERPT:\n' + windowAround(text, q.topic || q.term || q.srcText || q.stem);
+  return gemini(prompt).then(function (o) {
+    if (Array.isArray(o)) o = o[0];
+    var n = normAI(Object.assign({}, o, { bloom: level }), q.type, 0);
+    n.id = q.id; n.marks = q.marks; n.bloom = level; n.topic = n.topic || q.topic; n.src = q.src; return n;
+  });
+}
+
+/* ===== APP: teacher create flow ===== */
+var LEVEL_HINT = { Remember: 'Remember - recall facts', Understand: 'Understand - explain ideas', Apply: 'Apply - use in new situations', Analyze: 'Analyze - compare, find reasons', Evaluate: 'Evaluate - judge and justify', Create: 'Create - design or compose' };
+function newDraft() {
+  return {
+    step: 1, text: '', files: [], lang: 'eng', bank: null, questions: [],
+    meta: { title: '', subject: '', cls: '', duration: 30, passPct: 33, instructions: 'Read each question carefully and attempt all questions. Do not refresh or leave this page during the test.', shuffle: true, showResults: true, notify: true },
+    spec: { level: 'mix', useAI: false, types: { mcq: { on: true, count: 10, marks: 1 }, tf: { on: false, count: 5, marks: 1 }, fill: { on: false, count: 5, marks: 1 }, sa: { on: true, count: 3, marks: 3 }, lq: { on: true, count: 1, marks: 5 } } }
+  };
+}
+var saveT;
+function saveDraft() { clearTimeout(saveT); saveT = setTimeout(function () { var d = S.draft; if (!d) return; if (!jset('tg_draft', d)) { var c = Object.assign({}, d, { bank: null }); jset('tg_draft', c); } }, 500); }
+function setPath(obj, path, val) { var p = path.split('.'), o = obj, i; for (i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[i]] = val; }
+
+function stepper(n) {
+  var names = ['Upload chapter', 'Test pattern', 'Review and publish'];
+  return '<div class="steps">' + names.map(function (t, i) { return '<div class="st ' + (i + 1 === n ? 'on' : i + 1 < n ? 'done' : '') + '"><span>' + (i + 1) + '</span>' + t + '</div>'; }).join('') + '</div>';
+}
+function viewCreate() {
+  var d = S.draft; if (!d) d = S.draft = newDraft();
+  if (d.step === 1) return stepper(1) + viewStep1(d);
+  if (d.step === 2) return stepper(2) + viewStep2(d);
+  return stepper(3) + viewStep3(d);
+}
+function viewStep1(d) {
+  return '<div class="card"><h2>Upload chapter pages</h2>' +
+    '<p class="muted">Add photos, scanned pages, PDF, Word, PowerPoint or text files. Text is read on your device - nothing is uploaded to any server.</p>' +
+    '<div class="row"><label class="inl">Language in the pages <select id="ocrlang" data-bind="lang"><option value="eng"' + (d.lang === 'eng' ? ' selected' : '') + '>English</option><option value="hin"' + (d.lang === 'hin' ? ' selected' : '') + '>Hindi</option><option value="eng+hin"' + (d.lang === 'eng+hin' ? ' selected' : '') + '>English + Hindi</option></select></label></div>' +
+    '<div id="drop" class="drop" data-act="pick"><b>Drop files here</b> or click to choose<br><span class="muted">images, PDF, .docx, .pptx, .txt</span>' +
+    '<input id="file" type="file" multiple accept="image/*,.pdf,.docx,.pptx,.txt,.md,.html,.csv" hidden></div>' +
+    '<div id="flist">' + filesHTML(d) + '</div>' +
+    '<label>Chapter text <span class="muted">(read from your files - fix any mistakes, or paste the chapter text directly)</span>' +
+    '<textarea id="chtext" rows="12" data-bind="text" placeholder="Chapter text appears here...">' + esc(d.text) + '</textarea></label>' +
+    '<div class="row between"><span id="chcount" class="muted">' + d.text.length + ' characters</span><div><button class="btn" data-act="sample">Use sample chapter</button> <button class="btn pri" data-act="to2">Next: test pattern</button></div></div></div>';
+}
+function filesHTML(d) {
+  return d.files.map(function (f) { return '<div class="frow"><span>' + esc(f.name) + '</span><span class="' + (f.err ? 'err' : 'muted') + '">' + esc(f.status) + '</span></div>'; }).join('');
+}
+function viewStep2(d) {
+  var m = d.meta, sp = d.spec, ai = aiCfg().key, rows = '';
+  Object.keys(QTYPES).forEach(function (t) {
+    var r = sp.types[t];
+    rows += '<tr><td><label class="chk"><input type="checkbox" data-bind="spec.types.' + t + '.on"' + (r.on ? ' checked' : '') + '> ' + QTYPES[t] + '</label></td>' +
+      '<td><input type="number" min="1" max="60" data-num data-bind="spec.types.' + t + '.count" value="' + r.count + '"></td>' +
+      '<td><input type="number" min="0.5" step="0.5" data-num data-bind="spec.types.' + t + '.marks" value="' + r.marks + '"></td></tr>';
+  });
+  return '<div class="card"><h2>Test details</h2><div class="grid">' +
+    '<label>Test title<input data-bind="meta.title" value="' + esc(m.title) + '" placeholder="e.g. Nutrition in Plants - Mock Test"></label>' +
+    '<label>Subject<input data-bind="meta.subject" value="' + esc(m.subject) + '"></label>' +
+    '<label>Class<input data-bind="meta.cls" value="' + esc(m.cls) + '"></label>' +
+    '<label>Time (minutes)<input type="number" min="5" data-num data-bind="meta.duration" value="' + m.duration + '"></label>' +
+    '<label>Pass mark (%)<input type="number" min="1" max="100" data-num data-bind="meta.passPct" value="' + m.passPct + '"></label></div>' +
+    '<label>Instructions for students<textarea rows="3" data-bind="meta.instructions">' + esc(m.instructions) + '</textarea></label></div>' +
+    '<div class="card"><h2>Select question types</h2><table class="tbl"><tr><th>Type</th><th>How many</th><th>Marks each</th></tr>' + rows + '</table>' +
+    '<label>Bloom\'s taxonomy level<select data-bind="spec.level"><option value="mix"' + (sp.level === 'mix' ? ' selected' : '') + '>Balanced mix (recommended)</option>' +
+    BLOOM.map(function (b) { return '<option value="' + b + '"' + (sp.level === b ? ' selected' : '') + '>All questions: ' + LEVEL_HINT[b] + '</option>'; }).join('') + '</select></label>' +
+    '<p class="note">You can change the level of each question individually in the next step.</p>' +
+    (ai ? '<label class="chk"><input type="checkbox" data-bind="spec.useAI"' + (sp.useAI ? ' checked' : '') + '> Use my own free Gemini key for better-written questions (optional)</label>' : '<p class="note">Questions are built on your device with no AI or cost. For smoother wording you can add your own free Gemini key in Settings.</p>') + '</div>' +
+    '<div class="card"><h2>Student options</h2>' +
+    '<label class="chk"><input type="checkbox" data-bind="meta.shuffle"' + (m.shuffle ? ' checked' : '') + '> Shuffle questions and options for each student</label>' +
+    '<label class="chk"><input type="checkbox" data-bind="meta.showResults"' + (m.showResults ? ' checked' : '') + '> Show answers and feedback to students after they submit</label>' +
+    (CONFIG.BACKEND_URL ? '<label class="chk"><input type="checkbox" data-bind="meta.notify"' + (m.notify ? ' checked' : '') + '> Email me a summary every time a student submits</label>' : '') + '</div>' +
+    '<div class="row between"><button class="btn" data-act="to1">Back</button><button class="btn pri" data-act="generate">Generate questions</button></div>';
+}
+function bloomSelect(q) {
+  return '<select class="bsel" data-q="' + q.id + '" data-f="bloom">' + BLOOM.map(function (b) { return '<option value="' + b + '"' + (q.bloom === b ? ' selected' : '') + '>' + LEVEL_HINT[b] + '</option>'; }).join('') + '</select>';
+}
+function cardHTML(q, i) {
+  var h = '<div class="qc" id="q-' + q.id + '"><div class="qh"><b>Q' + (i + 1) + '</b><span class="tag">' + QTYPES[q.type] + '</span>' +
+    '<label class="inl sm">Marks <input class="mk" type="number" min="0.5" step="0.5" data-q="' + q.id + '" data-f="marks" value="' + q.marks + '"></label>' +
+    '<label class="inl sm">Bloom\'s level ' + bloomSelect(q) + '</label>' +
+    '<span class="sp"></span><button class="btn sm" data-act="regen" data-q="' + q.id + '" title="Another question on a different part of the chapter">New question</button>' +
+    '<button class="btn sm dng" data-act="del" data-q="' + q.id + '">Delete</button></div>' +
+    '<textarea class="stem" rows="2" data-q="' + q.id + '" data-f="stem">' + esc(q.stem) + '</textarea>';
+  if (q.type === 'mcq') {
+    h += '<div class="opts">' + q.options.map(function (o, k) {
+      return '<div class="opt"><input type="radio" name="a-' + q.id + '" data-q="' + q.id + '" data-f="ans" data-i="' + k + '"' + (q.answer === k ? ' checked' : '') + ' title="Correct answer">' +
+        '<input class="ot" data-q="' + q.id + '" data-f="opt" data-i="' + k + '" value="' + esc(o) + '"></div>';
+    }).join('') + '<div class="muted sm">Select the radio button next to the correct option.</div></div>';
+  } else if (q.type === 'tf') {
+    h += '<div class="opts"><label class="chk"><input type="radio" name="a-' + q.id + '" data-q="' + q.id + '" data-f="tf" data-i="1"' + (q.answer === true ? ' checked' : '') + '> True</label> ' +
+      '<label class="chk"><input type="radio" name="a-' + q.id + '" data-q="' + q.id + '" data-f="tf" data-i="0"' + (q.answer === false ? ' checked' : '') + '> False</label></div>';
+  } else if (q.type === 'fill') {
+    h += '<label class="sm">Correct answer<input data-q="' + q.id + '" data-f="fillans" value="' + esc(q.answer) + '"></label>';
+  } else {
+    h += '<label class="sm">Model answer / key points<textarea rows="3" data-q="' + q.id + '" data-f="model">' + esc(q.model || '') + '</textarea></label>' +
+      '<label class="sm">Keywords used for auto-marking (comma separated)<input data-q="' + q.id + '" data-f="keywords" value="' + esc((q.keywords || []).join(', ')) + '"></label>';
+  }
+  return h + '<div class="muted sm">Topic: ' + esc(q.topic || '-') + '</div></div>';
+}
+function viewStep3(d) {
+  var h = '<div class="card sticky"><div class="row between"><div><b id="sumq"></b><div id="sumb" class="chips"></div></div><div><button class="btn" data-act="to2">Back</button> <button class="btn pri big" data-act="publish">Final publish</button></div></div></div><div id="qlist">';
+  h += d.questions.map(cardHTML).join('');
+  h += '</div><div class="card"><b>Add a question</b> <select id="addtype">' + Object.keys(QTYPES).map(function (t) { return '<option value="' + t + '">' + QTYPES[t] + '</option>'; }).join('') + '</select> <button class="btn" data-act="addq">Add</button></div>';
+  return h;
+}
+function updateSummary() {
+  var d = S.draft; if (!d || d.step !== 3) return;
+  var tot = 0, cnt = {}; d.questions.forEach(function (q) { tot += Number(q.marks) || 0; cnt[q.bloom] = (cnt[q.bloom] || 0) + 1; });
+  var a = $('#sumq'); if (a) a.textContent = d.questions.length + ' questions - ' + tot + ' marks';
+  var b = $('#sumb'); if (b) b.innerHTML = BLOOM.filter(function (k) { return cnt[k]; }).map(function (k) { return '<span class="chip">' + k + ' ' + cnt[k] + '</span>'; }).join('');
+}
+function qById(id) { return S.draft.questions.filter(function (q) { return q.id === id; })[0]; }
+function rerenderCard(id, flash) {
+  var q = qById(id), i = S.draft.questions.indexOf(q), el = $('#q-' + id); if (!el) return;
+  var tmp = document.createElement('div'); tmp.innerHTML = cardHTML(q, i); el.replaceWith(tmp.firstChild);
+  if (flash) { var n = $('#q-' + id); n.classList.add('flash'); setTimeout(function () { n.classList.remove('flash'); }, 1200); }
+  updateSummary();
+}
+function renumber() { $all('#qlist .qc').forEach(function (c, i) { c.querySelector('.qh b').textContent = 'Q' + (i + 1); }); }
+
+function generateNow() {
+  var d = S.draft, sp = d.spec, any = Object.keys(sp.types).some(function (t) { return sp.types[t].on && sp.types[t].count > 0; });
+  if (!any) { toast('Select at least one question type.', true); return; }
+  if (!d.meta.title.trim()) d.meta.title = (d.meta.subject ? d.meta.subject + ' - ' : '') + 'Mock Test';
+  var bank = buildBank(d.text);
+  if (bank.error) { toast(bank.error, true); return; }
+  d.bank = bank;
+  var types = {}; Object.keys(sp.types).forEach(function (t) { types[t] = sp.types[t].on ? sp.types[t] : { count: 0, marks: 1 }; });
+  var btn = $('[data-act=generate]'); if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
+  var done = function (qs) {
+    d.questions = qs; d.step = 3; saveDraft(); render();
+    if (!qs.length) toast('Could not build questions from this text. Try adding more content.', true);
+    else toast(qs.length + ' questions ready. Review them below.');
+  };
+  setTimeout(function () {
+    if (sp.useAI && aiCfg().key) {
+      aiGenerate(d.text, Object.assign({}, sp, { types: sp.types })).then(done, function (e) { toast('AI failed (' + e.message + '). Using built-in generator.', true); done(generateTest(bank, { types: types, level: sp.level }, Date.now() % 100000)); });
+    } else done(generateTest(bank, { types: types, level: sp.level }, Date.now() % 100000));
+  }, 30);
+}
+function changeBloom(id, level) {
+  var q = qById(id), d = S.draft, card = $('#q-' + id);
+  if (card) card.classList.add('busy');
+  var useAI = aiCfg().key && (d.spec.useAI || !d.bank || !q.src);
+  var p = useAI ? aiReframe(q, level, d.text) : Promise.resolve(d.bank && q.src ? reframeQ(d.bank, q, level, Date.now() % 100000) : null);
+  p.then(function (n) {
+    if (!n) { toast('Not enough chapter material to rewrite this question at that level. Try another level or edit it by hand.', true); n = null; }
+    if (n) { d.questions[d.questions.indexOf(q)] = n; }
+    rerenderCard(id, !!n); if (!n) { var s = $('#q-' + id + ' .bsel'); if (s) s.value = q.bloom; }
+    saveDraft();
+  }).catch(function (e) { toast(e.message, true); rerenderCard(id); });
+}
+function onDraftInput(e) {
+  var t = e.target, d = S.draft; if (!d) return;
+  if (t.dataset.bind) {
+    var v = t.type === 'checkbox' ? t.checked : (t.dataset.num !== undefined ? Number(t.value) : t.value);
+    setPath(d, t.dataset.bind, v);
+    if (t.dataset.bind === 'text') { var c = $('#chcount'); if (c) c.textContent = d.text.length + ' characters'; }
+    saveDraft(); return;
+  }
+  if (t.dataset.q) {
+    var q = qById(t.dataset.q); if (!q) return; var f = t.dataset.f, i = Number(t.dataset.i);
+    if (f === 'stem') q.stem = t.value; else if (f === 'marks') q.marks = Number(t.value) || 1; else if (f === 'opt') q.options[i] = t.value;
+    else if (f === 'ans') q.answer = i; else if (f === 'tf') q.answer = i === 1; else if (f === 'fillans') q.answer = t.value;
+    else if (f === 'model') q.model = t.value; else if (f === 'keywords') q.keywords = t.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    else if (f === 'bloom') { changeBloom(q.id, t.value); return; }
+    if (f === 'marks') updateSummary();
+    saveDraft();
+  }
+}
+function validateDraft() {
+  var d = S.draft, bad = null;
+  if (!d.questions.length) return 'There are no questions to publish.';
+  d.questions.forEach(function (q, i) {
+    if (bad) return; var n = 'Q' + (i + 1) + ': ';
+    if (!q.stem.trim()) bad = n + 'the question text is empty.';
+    else if (q.type === 'mcq') { var f = q.options.filter(function (o) { return o.trim(); }); if (f.length < 2 || !q.options[q.answer] || !q.options[q.answer].trim()) bad = n + 'check the options and the correct answer.'; }
+    else if (q.type === 'fill' && !String(q.answer || '').trim()) bad = n + 'the correct answer is empty.';
+    else if ((q.type === 'sa' || q.type === 'lq') && !(q.keywords || []).length) bad = n + 'add at least one keyword for auto-marking (or the model answer).';
+  });
+  return bad;
+}
+function buildTestObj() {
+  var d = S.draft, m = d.meta;
+  return {
+    title: m.title.trim() || 'Mock Test', subject: m.subject, cls: m.cls, duration: Number(m.duration) || 0, passPct: Number(m.passPct) || 33, instructions: m.instructions,
+    shuffle: m.shuffle, showResults: m.showResults, notify: m.notify && !!CONFIG.BACKEND_URL,
+    questions: d.questions.map(function (q) {
+      var o = { id: q.id, type: q.type, bloom: q.bloom, marks: Number(q.marks) || 1, stem: q.stem.trim(), topic: q.topic || '', answer: q.answer, model: q.model || '' };
+      if (q.type === 'mcq') o.options = q.options.map(function (x) { return x.trim(); });
+      if (q.type === 'sa' || q.type === 'lq') { o.keywords = q.keywords || []; }
+      return o;
+    })
+  };
+}
+function doPublish() {
+  var err = validateDraft(); if (err) { toast(err, true); return; }
+  var btn = $('[data-act=publish]'); if (btn) { btn.disabled = true; btn.textContent = 'Publishing...'; }
+  needAuth(function () {
+    api('saveTest', { test: buildTestObj() }).then(function (r) {
+      S.published = { code: r.code, title: S.draft.meta.title }; try { localStorage.removeItem('tg_draft'); } catch (e) { }
+      go('t-publish');
+    }, function (e) { toast(e.message, true); if (btn) { btn.disabled = false; btn.textContent = 'Final publish'; } });
+  });
+}
+function createAction(act, el) {
+  var d = S.draft;
+  if (act === 'pick') { $('#file').click(); return true; }
+  if (act === 'sample') { d.text = SAMPLE_TEXT; d.meta.title = d.meta.title || 'Nutrition in Plants - Mock Test'; d.meta.subject = d.meta.subject || 'Science'; var t = $('#chtext'); t.value = d.text; $('#chcount').textContent = d.text.length + ' characters'; saveDraft(); return true; }
+  if (act === 'to1') { d.step = 1; render(); return true; }
+  if (act === 'to2') { if (d.step === 1 && d.text.trim().length < 200) { toast('Please add at least a few paragraphs of chapter text.', true); return true; } d.step = 2; saveDraft(); render(); return true; }
+  if (act === 'generate') { generateNow(); return true; }
+  if (act === 'publish') { doPublish(); return true; }
+  if (act === 'del') { var id = el.dataset.q; d.questions = d.questions.filter(function (q) { return q.id !== id; }); var c = $('#q-' + id); if (c) c.remove(); renumber(); updateSummary(); saveDraft(); return true; }
+  if (act === 'regen') {
+    var q = qById(el.dataset.q), used = {}; d.questions.forEach(function (x) { used[x.src] = 1; });
+    var n = null;
+    if (d.bank && q.src) n = replaceQ(d.bank, q, used, Date.now() % 100000);
+    if (n) { d.questions[d.questions.indexOf(q)] = n; rerenderCard(q.id, true); saveDraft(); }
+    else if (aiCfg().key) { changeBloom(q.id, q.bloom); }
+    else toast('No other part of the chapter is available for a new question.', true);
+    return true;
+  }
+  if (act === 'addq') {
+    var type = $('#addtype').value, lv = 'Understand', mk = d.spec.types[type].marks || 1, nq = null;
+    if (d.bank) { var used2 = {}; d.questions.forEach(function (x) { used2[x.src] = 1; }); nq = replaceQ(d.bank, { id: 'q' + Date.now().toString(36), type: type, bloom: lv, marks: mk, src: '' }, used2, Date.now() % 100000); }
+    if (!nq) { toast('Could not add a question of that type.', true); return true; }
+    nq.id = 'q' + Date.now().toString(36); d.questions.push(nq);
+    var tmp = document.createElement('div'); tmp.innerHTML = cardHTML(nq, d.questions.length - 1); $('#qlist').appendChild(tmp.firstChild); updateSummary(); saveDraft();
+    $('#q-' + nq.id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return true;
+  }
+  return false;
+}
+function filesChosen(files) {
+  var d = S.draft, lang = d.lang || 'eng', list = Array.prototype.slice.call(files), i = 0;
+  function one() {
+    if (i >= list.length) { $('#flist').innerHTML = filesHTML(d); return Promise.resolve(); }
+    var f = list[i++], rec = { name: f.name, status: 'Starting...' }; d.files.push(rec);
+    var up = function (s) { rec.status = s; var fl = $('#flist'); if (fl) fl.innerHTML = filesHTML(d); };
+    up('Starting...');
+    return extractFile(f, lang, up).then(function (txt) {
+      txt = cleanupText(txt); rec.status = txt.length + ' characters read'; d.text = (d.text ? d.text + '\n\n' : '') + txt;
+      var t = $('#chtext'); if (t) { t.value = d.text; $('#chcount').textContent = d.text.length + ' characters'; } saveDraft();
+    }).catch(function (e) { rec.err = true; rec.status = e.message; }).then(function () { up(rec.status); return one(); });
+  }
+  one();
+}
+var SAMPLE_TEXT = 'Nutrition in Plants\n\nPhotosynthesis is the process by which green plants prepare their own food using sunlight, carbon dioxide and water. The process takes place mainly in the leaves of the plant. Chlorophyll is the green pigment present in chloroplasts that absorbs sunlight. Oxygen is released as a by-product during photosynthesis. The food prepared by plants is stored in the form of starch.\n\nRaw Materials\n\nCarbon dioxide enters the leaf through tiny pores called stomata. Water is absorbed by the roots from the soil and is carried to the leaves by the xylem. Sunlight provides the energy needed to convert carbon dioxide and water into glucose. Plants that do not have chlorophyll cannot perform photosynthesis, so they depend on other organisms for food.\n\nStomata\n\nStomata are tiny pores on the surface of leaves that allow gas exchange. Each stoma is surrounded by two guard cells that control its opening and closing. Guard cells open the stomata during the day and close them at night to reduce water loss. About 90 percent of the water absorbed by roots is lost through transpiration from stomata.\n\nModes of Nutrition\n\nAutotrophs are organisms that make their own food through photosynthesis. Heterotrophs are organisms that depend on others for food because they cannot prepare it themselves. Parasites such as Cuscuta obtain nutrients from the host plant. Insectivorous plants like Pitcher plant trap insects to get nitrogen because they grow in soil poor in nitrogen. Saprotrophs feed on dead and decaying matter, and they help in recycling nutrients in nature. Fungi such as mushrooms are saprotrophs that grow on rotting wood.\n\nImportance\n\nPhotosynthesis is important because it provides oxygen for respiration of living organisms. Green plants are the primary producers in food chains, so all other organisms depend on them. The leaves of a plant contain many chloroplasts which makes them the main site of photosynthesis. Starch can be tested using iodine solution, which turns blue-black in the presence of starch.';
+
+/* ===== APP: publish, dashboard, report ===== */
+function copyText(v) {
+  var done = function () { toast('Copied'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { fallbackCopy(v); done(); });
+  else { fallbackCopy(v); done(); }
+}
+function fallbackCopy(v) { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) { } t.remove(); }
+function shareText(code, title) { return 'Test: ' + title + '\nTest code: ' + code + '\nOpen: ' + shareLink(code) + '\n(Sign in with your email id to attempt the test.)'; }
+function viewPublish() {
+  var p = S.published, link = shareLink(p.code);
+  return '<div class="card center"><h2>Your test is published</h2><p class="muted">' + esc(p.title) + '</p>' +
+    '<div class="codebox"><div class="lbl">Test code</div><div class="code">' + esc(p.code) + '</div><button class="btn" data-act="copy" data-v="' + esc(p.code) + '">Copy code</button></div>' +
+    '<div class="codebox"><div class="lbl">Test link</div><div class="link">' + esc(link) + '</div><button class="btn" data-act="copy" data-v="' + esc(link) + '">Copy link</button></div>' +
+    '<div id="qr" class="qr"></div>' +
+    '<div class="row center"><button class="btn pri" data-act="share">Share</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText(p.code, p.title)) + '">WhatsApp</a> ' +
+    '<a class="btn" href="mailto:?subject=' + encodeURIComponent('Test: ' + p.title) + '&body=' + encodeURIComponent(shareText(p.code, p.title)) + '">Email</a></div>' +
+    '<p class="note">Students open the link, or type the code on the home page, and sign in with their email id.</p>' +
+    '<div class="row center"><button class="btn" data-act="open-student" data-v="' + esc(p.code) + '">Preview as student</button> <button class="btn" data-act="goto" data-v="t-tests">My tests and reports</button> <button class="btn" data-act="newtest">Create another test</button></div></div>';
+}
+function makeQR() {
+  var el = $('#qr'); if (!el) return;
+  loadScript('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js').then(function () { el.innerHTML = ''; new QRCode(el, { text: shareLink(S.published.code), width: 150, height: 150 }); }).catch(function () { });
+}
+function doShare() {
+  var p = S.published, data = { title: p.title, text: shareText(p.code, p.title) };
+  if (navigator.share) navigator.share(data).catch(function () { }); else { copyText(data.text); toast('Link and code copied - paste it in your class group'); }
+}
+
+function loadTests() {
+  api('listTests').then(function (r) { S.tests = r.tests.sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); }); S.testsLoaded = true; if (S.view === 't-tests') render(); }, function (e) { S.testsLoaded = true; S.testsErr = e.message; if (S.view === 't-tests') render(); });
+}
+function viewTests() {
+  if (!S.testsLoaded) return '<div class="card">Loading...</div>';
+  if (S.testsErr) return '<div class="card err">' + esc(S.testsErr) + '</div>';
+  if (!S.tests.length) return '<div class="card center"><h2>No tests yet</h2><p class="muted">Create your first test from a chapter.</p><button class="btn pri" data-act="newtest">Create a test</button></div>';
+  return '<div class="card"><div class="row between"><h2>My tests and reports</h2><button class="btn pri" data-act="newtest">Create a test</button></div>' +
+    '<p class="muted sm">Every published test is saved here with its date. Open a report any time; it updates as students submit.</p><div class="scroll"><table class="tbl"><tr><th>Date created</th><th>Test</th><th>Code</th><th>Class</th><th>Qs / Marks</th><th>Submitted</th><th>Class avg</th><th>Last submission</th><th>Status</th><th></th></tr>' +
+    S.tests.map(function (t) {
+      return '<tr><td>' + esc(fmtDate(t.created)) + '</td><td><b>' + esc(t.title) + '</b><div class="muted sm">' + esc(t.subject || '') + '</div></td><td><b>' + esc(t.code) + '</b></td><td>' + esc(t.cls || '') + '</td><td>' + t.questionCount + ' / ' + t.totalMarks + '</td><td>' + t.attempts + '</td>' +
+        '<td>' + (t.avg === null || t.avg === undefined ? '-' : t.avg + '%') + '</td><td class="sm">' + (t.lastAt ? esc(fmtDate(t.lastAt)) : '-') + '</td>' +
+        '<td>' + (t.open ? '<span class="chip ok">Open</span>' : '<span class="chip">Closed</span>') + '</td>' +
+        '<td class="acts"><button class="btn sm pri" data-act="report" data-v="' + t.code + '">Report</button> <button class="btn sm" data-act="share-test" data-v="' + t.code + '">Share</button> <button class="btn sm" data-act="toggle-open" data-v="' + t.code + '">' + (t.open ? 'Close' : 'Reopen') + '</button> <button class="btn sm dng" data-act="del-test" data-v="' + t.code + '">Delete</button></td></tr>';
+    }).join('') + '</table></div></div>';
+}
+function openReport(code, keepTab) {
+  if (!keepTab) S.rtab = 'overview';
+  S.report = null; S.reportCode = code; go('t-report');
+  api('getResults', { code: code }).then(function (r) { S.report = { test: r.test, attempts: r.attempts, an: analyze(r.test, r.attempts) }; if (S.view === 't-report') render(); }, function (e) { toast(e.message, true); go('t-tests'); });
+}
+function ul(arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+function perfBars(map, order) {
+  var keys = order || Object.keys(map).sort(function (a, b) { return map[a].pct - map[b].pct; });
+  return keys.filter(function (k) { return map[k]; }).map(function (k) { return '<div class="prow"><span class="pl">' + esc(k) + '</span>' + bar(map[k].pct) + '<span class="pv">' + map[k].pct + '%</span></div>'; }).join('') || '<div class="muted">No data</div>';
+}
+function givenText(q, a) {
+  if (a === undefined || a === null || String(a).trim() === '') return '(no answer)';
+  if (q.type === 'mcq') return String.fromCharCode(65 + Number(a)) + '. ' + (q.options[Number(a)] || '');
+  if (q.type === 'tf') return (a === true || a === 'true') ? 'True' : 'False';
+  return String(a);
+}
+function correctText(q) {
+  if (q.type === 'mcq') return String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer];
+  if (q.type === 'tf') return q.answer ? 'True' : 'False';
+  if (q.type === 'fill') return q.answer;
+  return q.model || '';
+}
+function sName(a) { var d = a.details || {}; return d.name || a.name || a.email; }
+function sMeta(a) { var d = a.details || {}; return [d.cls ? 'Class ' + d.cls : '', d.section ? 'Sec ' + d.section : '', d.roll ? 'Roll ' + d.roll : ''].filter(Boolean).join(' - '); }
+function pOf(a, q) { return (a.perQ || []).filter(function (x) { return x.qid === q.id; })[0] || { marks: 0, max: q.marks, answered: false, correct: false }; }
+/* per-question stats across all students */
+function qStats(test, attempts) {
+  var A = attempts.filter(function (a) { return a.submitted; });
+  return test.questions.map(function (q, i) {
+    var o = { idx: i + 1, q: q, correct: [], partial: [], wrong: [], blank: [], opt: q.type === 'mcq' ? q.options.map(function () { return 0; }) : null, tf: { t: 0, f: 0 } };
+    A.forEach(function (a) {
+      var p = pOf(a, q), v = a.answers ? a.answers[q.id] : undefined;
+      if (!p.answered) o.blank.push(a); else if (p.marks >= p.max) o.correct.push(a); else if (p.marks > 0) o.partial.push(a); else o.wrong.push(a);
+      if (o.opt && p.answered && o.opt[Number(v)] !== undefined) o.opt[Number(v)]++;
+      if (q.type === 'tf' && p.answered) { if (v === true || v === 'true') o.tf.t++; else o.tf.f++; }
+    });
+    var got = 0, max = 0; A.forEach(function (a) { var p = pOf(a, q); got += p.marks; max += p.max; });
+    o.pct = max ? r1(got / max * 100) : 0; o.n = A.length;
+    return o;
+  });
+}
+function namesList(arr) { return arr.length ? arr.map(function (a) { var d = a.details || {}; return esc(sName(a)) + (d.roll ? ' (' + esc(d.roll) + ')' : ''); }).join(', ') : '-'; }
+function viewQuestionWise(R) {
+  var qs = qStats(R.test, R.attempts), A = R.an.students.map(function (s) { return s.att; });
+  var h = '<div class="card"><h3>Question-wise analysis of all students</h3><p class="muted sm">For every question: how many students got it right, partly right, wrong or left it blank, which option they chose, and who needs help.</p></div>';
+  h += qs.map(function (o) {
+    var q = o.q, dist = '';
+    if (o.opt) dist = '<div class="optd">' + q.options.map(function (t, k) { var c = o.opt[k], p = o.n ? Math.round(c / o.n * 100) : 0; return '<div class="prow"><span class="pl">' + (k === q.answer ? '<b>' : '') + String.fromCharCode(65 + k) + '. ' + esc(clip(t, 60)) + (k === q.answer ? ' (correct)</b>' : '') + '</span>' + bar(p, k === q.answer ? 'g' : 'r') + '<span class="pv">' + c + '</span></div>'; }).join('') + '</div>';
+    else if (q.type === 'tf') dist = '<div class="muted sm">Answered True: ' + o.tf.t + ' - False: ' + o.tf.f + '</div>';
+    return '<div class="card qwc"><div class="row between"><div><b>Q' + o.idx + '.</b> ' + esc(q.stem) + '</div><span class="chip ' + (o.pct >= 80 ? 'ok' : o.pct < 40 ? 'bad' : '') + '">' + o.pct + '%</span></div>' +
+      '<div class="muted sm">' + QTYPES[q.type] + ' - ' + q.bloom + ' - ' + esc(q.topic || '') + ' - ' + q.marks + ' mark(s)</div>' +
+      '<div class="sm"><b>' + (q.type === 'sa' || q.type === 'lq' ? 'Key points: ' : 'Correct answer: ') + '</b>' + esc(clip(correctText(q), 260)) + '</div>' +
+      '<div class="kpis sm"><div class="kpi"><div class="kv">' + o.correct.length + '</div><div class="kl">Correct</div></div><div class="kpi"><div class="kv">' + o.partial.length + '</div><div class="kl">Partly correct</div></div><div class="kpi"><div class="kv">' + o.wrong.length + '</div><div class="kl">Wrong</div></div><div class="kpi"><div class="kv">' + o.blank.length + '</div><div class="kl">Not answered</div></div></div>' +
+      dist + '<div class="sm"><b>Needs help (wrong or blank):</b> ' + namesList(o.wrong.concat(o.blank)) + '</div>' + (o.partial.length ? '<div class="sm"><b>Partly correct:</b> ' + namesList(o.partial) + '</div>' : '') + '</div>';
+  }).join('');
+  h += '<div class="card"><h3>Marks matrix (all students x all questions)</h3><div class="scroll"><table class="tbl sm mtx"><tr><th>Roll</th><th>Student</th>' + R.test.questions.map(function (q, i) { return '<th>Q' + (i + 1) + '</th>'; }).join('') + '<th>Total</th></tr>' +
+    A.map(function (a) { return '<tr><td>' + esc((a.details || {}).roll || '') + '</td><td>' + esc(sName(a)) + '</td>' + R.test.questions.map(function (q) { var p = pOf(a, q); return '<td class="' + (!p.answered ? 'mb' : p.marks >= p.max ? 'mg' : p.marks > 0 ? 'my' : 'mr') + '">' + p.marks + '</td>'; }).join('') + '<td><b>' + a.score + '</b></td></tr>'; }).join('') +
+    '<tr><td></td><td><b>Class %</b></td>' + qs.map(function (o) { return '<td><b>' + Math.round(o.pct) + '</b></td>'; }).join('') + '<td></td></tr></table></div><div class="muted sm">Green: full marks, yellow: part marks, red: wrong, grey: not answered.</div></div>';
+  return h;
+}
+function studentCard(test, s, i) {
+  var a = s.att, fb = s.fb, sm = summarizePerQ(a.perQ || []), d = a.details || {};
+  var rows = test.questions.map(function (q, k) {
+    var p = pOf(a, q);
+    return '<tr><td>' + (k + 1) + '</td><td class="stemc">' + esc(clip(q.stem, 140)) + '</td><td>' + esc(clip(givenText(q, a.answers ? a.answers[q.id] : undefined), 160)) + '</td><td class="muted">' + esc(clip(correctText(q), 140)) + '</td>' +
+      '<td><input class="mkov" type="number" step="0.5" min="0" max="' + p.max + '" value="' + p.marks + '" data-code="' + test.code + '" data-email="' + esc(a.email) + '" data-qid="' + q.id + '"> / ' + p.max + (p.auto ? ' <span class="muted sm noprint">auto</span>' : '') + '</td></tr>';
+  }).join('');
+  return '<div class="card scard" id="sc' + i + '"><div class="row between"><div><h3>' + esc(sName(a)) + '</h3><div class="muted sm">' + esc(sMeta(a)) + ' - ' + esc(a.email) + '</div></div><button class="btn sm noprint" data-act="print-one" data-i="' + i + '">Print this report</button></div>' +
+    '<div class="kpis sm"><div class="kpi"><div class="kv">' + a.score + ' / ' + a.max + '</div><div class="kl">Score</div></div><div class="kpi"><div class="kv">' + s.pct + '%</div><div class="kl">' + esc(fb.band) + '</div></div><div class="kpi"><div class="kv">' + s.rank + ' / ' + S.report.an.n + '</div><div class="kl">Rank</div></div><div class="kpi"><div class="kv">' + Math.round((a.timeSec || 0) / 60) + ' min</div><div class="kl">Time taken</div></div><div class="kpi"><div class="kv sm2">' + esc(fmtDate(a.submittedAt)) + '</div><div class="kl">Submitted</div></div></div>' +
+    '<p>' + esc(fb.summary) + '</p><div class="cols2"><div><b>By Bloom\'s level</b>' + perfBars(sm.bloom, BLOOM) + '</div><div><b>By topic</b>' + perfBars(sm.topic) + '</div></div>' +
+    '<div class="cols3"><div><b>Strengths</b>' + ul(fb.strengths) + '</div><div><b>Weaknesses</b>' + ul(fb.weaknesses) + '</div><div><b>Suggestions for the student</b>' + ul(fb.suggestions) + '</div></div>' +
+    '<details class="ans"><summary>Answers and marks</summary><table class="tbl sm"><tr><th>#</th><th>Question</th><th>Answer given</th><th>Correct / key points</th><th>Marks</th></tr>' + rows + '</table><div class="muted sm noprint">Written answers are marked automatically by keywords. Change any mark and the report updates.</div></details></div>';
+}
+function viewStudentWise(R) {
+  var list = R.an.students.slice().sort(function (x, y) { return rollKey(x.att) < rollKey(y.att) ? -1 : 1; });
+  return '<div class="card noprint"><h3>Student-wise analysis</h3><label class="inl">Show <select id="sfilter"><option value="">All students (by roll no.)</option>' + list.map(function (s) { return '<option value="' + R.an.students.indexOf(s) + '">' + esc(((s.att.details || {}).roll ? (s.att.details.roll + ' - ') : '') + sName(s.att)) + '</option>'; }).join('') + '</select></label></div>' +
+    list.map(function (s) { return studentCard(R.test, s, R.an.students.indexOf(s)); }).join('');
+}
+function viewScoreSheet(R) {
+  var sh = scoreSheet(R.test, R.attempts);
+  return '<div class="card"><div class="row between"><h3>Score sheet</h3><button class="btn noprint" data-act="csv">Download CSV (Excel)</button></div><div class="scroll"><table class="tbl sm"><tr>' + sh.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' +
+    sh.rows.map(function (r) { return '<tr>' + r.map(function (c, k) { return '<td>' + esc(k === 10 ? fmtDate(c) : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+}
+function viewOverview(R) {
+  var a = R.an, fb = a.feedback;
+  var kpi = '<div class="kpis">' + [['Submitted', a.n], ['Class average', a.mean + '%'], ['Median', a.median + '%'], ['Highest', a.hi + '%'], ['Lowest', a.lo + '%'], ['Pass rate', a.passRate + '%'], ['Avg time', a.avgTimeMin + ' min']].map(function (k) { return '<div class="kpi"><div class="kv">' + k[1] + '</div><div class="kl">' + k[0] + '</div></div>'; }).join('') + '</div>';
+  var mx = Math.max.apply(null, a.bins.concat([1])), lab = ['0-20%', '20-40%', '40-60%', '60-80%', '80-100%'];
+  var dist = '<div class="dist">' + a.bins.map(function (b, i) { return '<div class="dcol"><div class="dn">' + b + '</div><div class="dbar" style="height:' + Math.round(b / mx * 80) + 'px"></div><div class="dl">' + lab[i] + '</div></div>'; }).join('') + '</div>';
+  var groups = '';
+  if (a.support.length) groups += '<p><b>Needs support (below 40%):</b> ' + esc(a.support.join(', ')) + '</p>';
+  if (a.extend.length) groups += '<p><b>Ready for extension (85% and above):</b> ' + esc(a.extend.join(', ')) + '</p>';
+  var tyl = {}; Object.keys(a.type).forEach(function (k) { tyl[QTYPES[k]] = a.type[k]; });
+  var qrows = a.questions.map(function (q) {
+    return '<tr><td>' + q.idx + '</td><td class="stemc">' + esc(clip(q.q.stem, 110)) + '</td><td>' + QTYPES[q.q.type] + '</td><td>' + q.q.bloom + '</td><td><b>' + q.pct + '%</b></td><td><span class="chip ' + (q.diff === 'Easy' ? 'ok' : q.diff === 'Difficult' ? 'bad' : '') + '">' + q.diff + '</span></td><td>' + (q.disc === null ? '-' : q.disc) + '</td></tr>';
+  }).join('');
+  return kpi + '<div class="card"><h3>Score distribution</h3>' + dist + groups + '</div>' +
+    '<div class="card"><h3>Assessment</h3>' + ul(fb.assessment) + '</div>' +
+    '<div class="cols2"><div class="card good"><h3>Strengths</h3>' + ul(fb.strengths) + '</div><div class="card warn"><h3>Weaknesses</h3>' + ul(fb.weaknesses) + '</div></div>' +
+    '<div class="cols2"><div class="card"><h3>Suggestions for you: improving the lesson plan</h3>' + ul(fb.teacher) + '</div><div class="card"><h3>Suggestions for students</h3>' + ul(fb.student) + '</div></div>' +
+    '<div class="cols2"><div class="card"><h3>Performance by Bloom\'s level</h3>' + perfBars(a.bloom, BLOOM) + '</div><div class="card"><h3>Performance by topic</h3>' + perfBars(a.topic) + '</div></div>' +
+    '<div class="card"><h3>Performance by question type</h3>' + perfBars(tyl) + '</div>' +
+    '<div class="card"><h3>Question summary</h3><div class="scroll"><table class="tbl sm"><tr><th>#</th><th>Question</th><th>Type</th><th>Bloom</th><th>Score</th><th>Level</th><th>Discrim.</th></tr>' + qrows + '</table></div><div class="muted sm">See the Question-wise tab for option choices and the students who need help on each question.</div></div>';
+}
+function viewReport() {
+  var R = S.report; if (!R) return '<div class="card">Loading report...</div>';
+  var t = R.test, a = R.an, tab = S.rtab || 'overview';
+  var back = '<div class="row between noprint"><button class="btn" data-act="goto" data-v="t-tests">Back to my tests</button><div><button class="btn" data-act="refresh-report">Refresh</button> <button class="btn" data-act="csv">Download CSV</button> <button class="btn" data-act="print">Print / Save as PDF</button> <button class="btn pri" data-act="email-report">Email all reports to me</button></div></div>';
+  var head = '<div class="card"><h2>' + esc(t.title) + '</h2><div class="muted">Code ' + esc(t.code) + ' - ' + esc([t.subject, t.cls && 'Class ' + t.cls].filter(Boolean).join(' - ')) + ' - ' + t.questions.length + ' questions - Created ' + esc(fmtDate(t.created)) + '</div></div>';
+  if (!a.n) return back + head + '<div class="card center"><h3>No submissions yet</h3><p class="muted">The report appears here as soon as the first student submits. Share code <b>' + esc(t.code) + '</b> with your class.</p></div>';
+  var tabs = [['overview', 'Class overview'], ['questions', 'Question-wise'], ['students', 'Student-wise'], ['sheet', 'Score sheet']];
+  var tb = '<div class="tabs noprint">' + tabs.map(function (x) { return '<button class="tab' + (tab === x[0] ? ' on' : '') + '" data-act="rtab" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  var body = tab === 'questions' ? viewQuestionWise(R) : tab === 'students' ? viewStudentWise(R) : tab === 'sheet' ? viewScoreSheet(R) : viewOverview(R);
+  return back + head + tb + body;
+}
+function csvDownload() {
+  var R = S.report, csv = toCSV(scoreSheet(R.test, R.attempts));
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = R.test.code + '-score-sheet.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+/* ---------- full report as a self-contained HTML email ---------- */
+function reportEmailHTML(R) {
+  var t = R.test, a = R.an, fb = a.feedback, qs = qStats(t, R.attempts), sh = scoreSheet(t, R.attempts);
+  var TB = 'border-collapse:collapse;width:100%;font-size:13px', TD = 'border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top', TH = TD + ';background:#f0f0f0';
+  function li(arr) { return '<ul style="margin:4px 0 10px">' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function tbl(head, rows) { return '<table style="' + TB + '"><tr>' + head.map(function (h) { return '<th style="' + TH + '">' + esc(h) + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td style="' + TD + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; }
+  var h = '<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:1000px">';
+  h += '<h2 style="margin:0">' + esc(t.title) + '</h2><p style="color:#555;margin:4px 0 12px">Code ' + esc(t.code) + (t.cls ? ' - Class ' + esc(t.cls) : '') + ' - Created ' + esc(fmtDate(t.created)) + ' - Report sent ' + esc(fmtDate(new Date().toISOString())) + '</p>';
+  if (!a.n) return h + '<p>No submissions yet.</p></div>';
+  h += tbl(['Submitted', 'Class average', 'Median', 'Highest', 'Lowest', 'Pass rate', 'Avg time'], [[a.n, a.mean + '%', a.median + '%', a.hi + '%', a.lo + '%', a.passRate + '%', a.avgTimeMin + ' min']]);
+  h += '<h3>1. Class overview</h3><b>Assessment</b>' + li(fb.assessment) + '<b>Strengths</b>' + li(fb.strengths) + '<b>Weaknesses</b>' + li(fb.weaknesses) + '<b>Suggestions for the teacher (lesson plan)</b>' + li(fb.teacher) + '<b>Suggestions for students</b>' + li(fb.student);
+  if (a.support.length) h += '<p><b>Needs support (below 40%):</b> ' + esc(a.support.join(', ')) + '</p>';
+  if (a.extend.length) h += '<p><b>Ready for extension (85%+):</b> ' + esc(a.extend.join(', ')) + '</p>';
+  h += '<b>By Bloom\'s level</b>' + tbl(['Level', 'Class score'], BLOOM.filter(function (k) { return a.bloom[k]; }).map(function (k) { return [k, a.bloom[k].pct + '%']; }));
+  h += '<br><b>By topic</b>' + tbl(['Topic', 'Class score'], Object.keys(a.topic).map(function (k) { return [k, a.topic[k].pct + '%']; }));
+  h += '<h3>2. Score sheet</h3>' + tbl(sh.head, sh.rows.map(function (r) { var c = r.slice(); c[10] = fmtDate(c[10]); return c; }));
+  h += '<h3>3. Question-wise analysis</h3>' + tbl(['#', 'Question', 'Type / Bloom', 'Correct answer / key points', 'Class %', 'Correct', 'Partly', 'Wrong', 'Blank', 'Needs help'],
+    qs.map(function (o) { return ['Q' + o.idx, clip(o.q.stem, 160), QTYPES[o.q.type] + ' / ' + o.q.bloom, clip(correctText(o.q), 120), o.pct + '%', o.correct.length, o.partial.length, o.wrong.length, o.blank.length, o.wrong.concat(o.blank).map(sName).join(', ')]; }));
+  h += '<h3>4. Student-wise analysis</h3>';
+  a.students.slice().sort(function (x, y) { return rollKey(x.att) < rollKey(y.att) ? -1 : 1; }).forEach(function (s) {
+    var at = s.att, sm = summarizePerQ(at.perQ || []);
+    h += '<div style="border:1px solid #ccc;padding:8px 10px;margin:8px 0"><b>' + esc(sName(at)) + '</b> <span style="color:#555">' + esc(sMeta(at)) + ' - ' + esc(at.email) + '</span><br>Score ' + at.score + ' / ' + at.max + ' (' + s.pct + '%, ' + esc(s.fb.band) + ') - Rank ' + s.rank + ' of ' + a.n + ' - ' + Math.round((at.timeSec || 0) / 60) + ' min<br>' +
+      '<span style="color:#555">Bloom: ' + BLOOM.filter(function (k) { return sm.bloom[k]; }).map(function (k) { return k + ' ' + sm.bloom[k].pct + '%'; }).join(', ') + '</span>' +
+      '<br><b>Strengths:</b> ' + esc(s.fb.strengths.join('; ')) + '<br><b>Weaknesses:</b> ' + esc(s.fb.weaknesses.join('; ')) + '<br><b>Suggestions:</b> ' + esc(s.fb.suggestions.join(' ')) + '</div>';
+  });
+  return h + '<p style="color:#777;font-size:12px">Sent from TestGen. The score sheet is attached as a CSV file that opens in Excel or Google Sheets.</p></div>';
+}
+function emailReport() {
+  var R = S.report; if (!R) return;
+  var html = reportEmailHTML(R);
+  if (!CONFIG.BACKEND_URL) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html><meta charset="utf-8"><title>' + esc(R.test.title) + ' report</title>' + html], { type: 'text/html' })); a.download = R.test.code + '-full-report.html'; document.body.appendChild(a); a.click(); a.remove();
+    toast('Demo mode cannot send email, so the full report was downloaded instead. Set up Code.gs to email reports.', true); return;
+  }
+  var b = $('[data-act=email-report]'); if (b) { b.disabled = true; b.textContent = 'Sending...'; }
+  api('emailReport', { code: R.test.code, html: html }).then(function (r) { toast('All reports sent to ' + r.to); }, function (e) { toast(e.message, true); })
+    .then(function () { var b2 = $('[data-act=email-report]'); if (b2) { b2.disabled = false; b2.textContent = 'Email all reports to me'; } });
+}
+function viewSettings() {
+  var c = aiCfg();
+  return '<div class="narrow"><div class="card"><h2>Connection</h2><p>Storage: <b>' + (CONFIG.BACKEND_URL ? 'Google Sheet backend (shared, works for all students)' : 'Demo mode - saved only in this browser') + '</b></p>' +
+    '<p>Sign-in: <b>' + (CONFIG.BACKEND_URL && CONFIG.GOOGLE_CLIENT_ID ? 'Google sign-in (email verified)' : 'Typed email (not verified)') + '</b></p>' +
+    (CONFIG.BACKEND_URL ? '' : '<p class="note">To let students attempt tests from their own devices, follow the 5 setup steps at the top of Code.gs, then paste the two values at the top of this page\'s script (CONFIG).</p>') + '</div>' +
+    '<div class="card"><h2>Optional: better wording with AI</h2><p class="muted">Leave empty to keep everything on your device with no API. If you add your own free Gemini key (from Google AI Studio), you can tick "Use my Gemini key" while generating, and the Bloom\'s dropdown will rewrite questions with AI. The key stays in this browser only.</p>' +
+    '<label>Gemini API key<input id="aikey" type="password" value="' + esc(c.key) + '" autocomplete="off"></label><label>Model name<input id="aimodel" value="' + esc(c.model) + '"></label><button class="btn pri" data-act="saveai">Save</button></div>' +
+    (CONFIG.BACKEND_URL ? '' : '<div class="card"><h2>Demo data</h2><button class="btn dng" data-act="cleardemo">Delete all demo tests and results from this browser</button></div>') + '</div>';
+}
+
+/* ===== APP: student flow, router, wiring ===== */
+function modal(html) { var m = $('#modal'); m.innerHTML = '<div class="mbox">' + html + '</div>'; m.hidden = false; }
+function closeModal() { $('#modal').hidden = true; }
+
+function viewCode() {
+  return '<div class="narrow card"><h2>Enter test code</h2><label>Test code<input id="codein" maxlength="8" autocomplete="off" style="text-transform:uppercase" value="' + esc(S.code || '') + '"></label><button class="btn pri" data-act="code-go">Continue</button></div>';
+}
+function studentEntry(code) {
+  S.role = 'student'; S.code = String(code || '').trim().toUpperCase(); if (!S.code) { go('s-code'); return; }
+  needAuth(function () {
+    S.role = 'student'; S.info = null; go('s-info');
+    api('testInfo', { code: S.code }).then(function (i) {
+      S.info = i;
+      if (i.attempted) return api('getTest', { code: S.code }).then(function (r) { S.result = r.result; S.resultTitle = r.title; go('s-result'); });
+      render();
+    }, function (e) { S.infoErr = e.message; render(); });
+  });
+}
+function viewInfo() {
+  if (S.infoErr) { var m = S.infoErr; S.infoErr = null; return '<div class="narrow card"><h2>Cannot open test</h2><p class="err">' + esc(m) + '</p><button class="btn" data-act="goto" data-v="s-code">Try another code</button></div>'; }
+  var i = S.info; if (!i) return '<div class="narrow card">Loading test...</div>';
+  var d = i.details || jget('tg_stu_' + ((Auth.user || {}).email || ''), null) || {}, name = d.name || (Auth.user || {}).name || '';
+  var cls = d.cls || i.cls || '';
+  return '<div class="narrow card"><h2>' + esc(i.title) + '</h2><div class="muted">' + esc([i.subject, i.cls && 'Class ' + i.cls].filter(Boolean).join(' - ')) + '</div>' +
+    '<div class="kpis sm"><div class="kpi"><div class="kv">' + i.questionCount + '</div><div class="kl">Questions</div></div><div class="kpi"><div class="kv">' + i.totalMarks + '</div><div class="kl">Marks</div></div><div class="kpi"><div class="kv">' + (i.duration || '-') + '</div><div class="kl">Minutes</div></div></div>' +
+    '<p>' + esc(i.instructions) + '</p>' +
+    '<h3>Your details</h3><div class="grid">' +
+    '<label>Full name<input id="sname" autocomplete="name" value="' + esc(name) + '"></label>' +
+    '<label>Class<input id="scls" value="' + esc(cls) + '"></label>' +
+    '<label>Section<input id="ssec" value="' + esc(d.section || '') + '"></label>' +
+    '<label>Roll No.<input id="sroll" inputmode="numeric" value="' + esc(d.roll || '') + '"></label></div>' +
+    '<p class="muted sm">Signed in as ' + esc((Auth.user || {}).email) + '. All four details are required before you start.</p>' +
+    '<button class="btn pri big" data-act="begin">' + (i.started ? 'Resume test' : 'Start test') + '</button></div>';
+}
+function beginTest() {
+  var det = { name: ($('#sname').value || '').trim(), cls: ($('#scls').value || '').trim(), section: ($('#ssec').value || '').trim(), roll: ($('#sroll').value || '').trim() };
+  var miss = [['name', 'full name'], ['cls', 'class'], ['section', 'section'], ['roll', 'roll number']].filter(function (k) { return !det[k[0]]; });
+  if (miss.length) { toast('Please enter your ' + miss.map(function (k) { return k[1]; }).join(', ') + '.', true); var f = { name: '#sname', cls: '#scls', section: '#ssec', roll: '#sroll' }[miss[0][0]]; $(f).focus(); return; }
+  jset('tg_stu_' + Auth.user.email, det); var nm = det.name;
+  api('getTest', { code: S.code, name: nm, details: det }).then(function (r) {
+    if (r.attempted) { S.result = r.result; S.resultTitle = r.title; go('s-result'); return; }
+    var meta = r.meta, email = Auth.user.email, seed = hashStr(email + meta.code), qs = r.questions.slice();
+    if (meta.shuffle) qs = rshuffle(qs, mulberry32(seed));
+    var oo = {}; qs.forEach(function (q) { if (q.type === 'mcq') { var idx = q.options.map(function (_, i) { return i; }); oo[q.id] = meta.shuffle ? rshuffle(idx, mulberry32(seed + hashStr(q.id))) : idx; } });
+    var key = 'tg_ans_' + meta.code + '_' + email, saved = jget(key, {}), off = Date.parse(r.serverNow) - Date.now();
+    S.stu = { meta: meta, qs: qs, oo: oo, answers: saved.answers || {}, flags: saved.flags || {}, cur: 0, key: key, name: nm, details: det, offset: off, deadline: meta.duration ? Date.parse(r.startedAt) + meta.duration * 60000 : 0 };
+    go('s-test');
+  }, function (e) { toast(e.message, true); });
+}
+function persistAns() { var s = S.stu; jset(s.key, { answers: s.answers, flags: s.flags }); }
+function viewTest() {
+  var s = S.stu;
+  return '<div class="tbar"><div><b>' + esc(s.meta.title) + '</b><div class="muted sm">' + esc(s.details.name + ' - ' + s.details.cls + ' ' + s.details.section + ' - Roll ' + s.details.roll) + '</div></div><div id="timer" class="timer"></div><button class="btn pri" data-act="submit-ask">Submit test</button></div>' +
+    '<div class="tlayout"><div class="card" id="qpanel"></div><div class="card"><b>Questions</b><div id="qnav" class="qnav"></div><div class="muted sm">Green: answered. Yellow: marked for review.</div></div></div>';
+}
+function drawNav() {
+  var s = S.stu; $('#qnav').innerHTML = s.qs.map(function (q, i) {
+    var a = s.answers[q.id], done = !(a === undefined || a === null || String(a).trim() === '');
+    return '<button class="qn ' + (done ? 'done ' : '') + (s.flags[q.id] ? 'flag ' : '') + (i === s.cur ? 'cur' : '') + '" data-act="goq" data-i="' + i + '">' + (i + 1) + '</button>';
+  }).join('');
+}
+function drawQ() {
+  var s = S.stu, q = s.qs[s.cur], a = s.answers[q.id], h = '<div class="muted sm">Question ' + (s.cur + 1) + ' of ' + s.qs.length + ' - ' + q.marks + ' mark' + (q.marks > 1 ? 's' : '') + '</div><div class="qstem">' + esc(q.stem) + '</div>';
+  if (q.type === 'mcq') {
+    h += s.oo[q.id].map(function (oi, k) { return '<label class="sopt"><input type="radio" name="sa" class="ain" value="' + oi + '"' + (a !== undefined && Number(a) === oi ? ' checked' : '') + '><span><b>' + String.fromCharCode(65 + k) + '.</b> ' + esc(q.options[oi]) + '</span></label>'; }).join('');
+  } else if (q.type === 'tf') {
+    h += ['true', 'false'].map(function (v) { return '<label class="sopt"><input type="radio" name="sa" class="ain" value="' + v + '"' + (String(a) === v ? ' checked' : '') + '><span>' + (v === 'true' ? 'True' : 'False') + '</span></label>'; }).join('');
+  } else if (q.type === 'fill') {
+    h += '<input class="ain big" placeholder="Type your answer" value="' + esc(a || '') + '">';
+  } else {
+    h += '<textarea class="ain" rows="' + (q.type === 'lq' ? 10 : 5) + '" placeholder="Write your answer here">' + esc(a || '') + '</textarea>';
+  }
+  h += '<div class="row between"><div><button class="btn" data-act="prevq"' + (s.cur === 0 ? ' disabled' : '') + '>Previous</button> <button class="btn" data-act="nextq"' + (s.cur === s.qs.length - 1 ? ' disabled' : '') + '>Next</button></div>' +
+    '<label class="chk"><input type="checkbox" id="flag"' + (s.flags[q.id] ? ' checked' : '') + '> Mark for review</label></div>';
+  $('#qpanel').innerHTML = h; drawNav();
+}
+function tick() {
+  var s = S.stu, el = $('#timer'); if (!s || !el) return;
+  if (!s.deadline) { el.textContent = ''; return; }
+  var left = Math.round((s.deadline - (Date.now() + s.offset)) / 1000);
+  if (left <= 0) { el.textContent = '00:00'; clearInterval(S.timer); doSubmit(true); return; }
+  var m = Math.floor(left / 60), sec = left % 60; el.textContent = (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec; el.className = 'timer' + (left < 300 ? ' low' : '');
+}
+function submitAsk() {
+  var s = S.stu, un = s.qs.filter(function (q) { var a = s.answers[q.id]; return a === undefined || a === null || String(a).trim() === ''; }).length;
+  modal('<h3>Submit your test?</h3><p>' + (un ? 'You have <b>' + un + '</b> unanswered question' + (un > 1 ? 's' : '') + '.' : 'You have answered every question.') + ' You cannot change answers after submitting.</p><div class="row"><button class="btn" data-act="closem">Keep working</button> <button class="btn pri" data-act="submit-now">Submit</button></div>');
+}
+function doSubmit(auto) {
+  var s = S.stu; if (!s || s.submitting) return; s.submitting = true; closeModal(); clearInterval(S.timer);
+  if (auto) toast('Time is up - submitting your answers.');
+  api('submit', { code: s.meta.code, answers: s.answers, name: s.name, details: s.details }).then(function (r) {
+    try { localStorage.removeItem(s.key); } catch (e) { } S.result = r.result; S.resultTitle = s.meta.title; S.stu = null; go('s-result');
+  }, function (e) { s.submitting = false; toast(e.message + ' Your answers are saved - tap Submit again.', true); });
+}
+function viewResult() {
+  var r = S.result, pc = pctOf(r.score, r.max), fb = studentFeedback(r.perQ, 'you'), sm = summarizePerQ(r.perQ);
+  var h = '<div class="narrow"><div class="card center"><div class="muted">' + esc(S.resultTitle || '') + '</div><h2>Test submitted</h2>' + (r.details ? '<div class="muted sm">' + esc(r.details.name + ' - Class ' + r.details.cls + ' ' + r.details.section + ' - Roll No. ' + r.details.roll) + '</div>' : '') + '<div class="bigscore">' + r.score + ' / ' + r.max + '</div><div class="muted">' + pc + '% - ' + esc(fb.band) + '</div><p>' + esc(fb.summary) + '</p></div>' +
+    '<div class="card"><h3>Your performance by level of thinking</h3>' + perfBars(sm.bloom, BLOOM) + '</div>' +
+    '<div class="cols2"><div class="card good"><h3>Your strengths</h3>' + ul(fb.strengths) + '</div><div class="card warn"><h3>Areas to improve</h3>' + ul(fb.weaknesses) + '</div></div>' +
+    '<div class="card"><h3>Suggestions for you</h3>' + ul(fb.suggestions) + '</div>';
+  if (r.review) {
+    h += '<div class="card"><h3>Answer review</h3>' + r.review.map(function (q, i) {
+      var p = r.perQ.filter(function (x) { return x.qid === q.id; })[0] || {};
+      return '<div class="rv"><div><b>Q' + (i + 1) + '.</b> ' + esc(q.stem) + ' <span class="chip ' + (p.correct ? 'ok' : 'bad') + '">' + p.marks + ' / ' + p.max + '</span></div><div class="sm">Your answer: ' + esc(givenText(q, q.given)) + '</div><div class="sm muted">' + (q.type === 'sa' || q.type === 'lq' ? 'Key points: ' : 'Correct answer: ') + esc(correctText(q)) + '</div></div>';
+    }).join('') + '</div>';
+  } else h += '<div class="card muted">Your teacher will share the detailed answers in class.</div>';
+  return h + '</div>';
+}
+
+/* ---------- router ---------- */
+function viewHome() {
+  Auth.load();
+  var signedT = Auth.user && jget('tg_role', '') === 'teacher';
+  var tbody = signedT ? '<p>Signed in as <b>' + esc(Auth.user.name) + '</b>. Create tests and open your class reports.</p><button class="pill blue" data-act="teacher"><span class="pi">&#10140;</span> Open my dashboard</button>'
+    : '<p>Create mock tests from chapter images or PDFs and see class analysis.</p><button class="pill blue" data-act="teacher"><span class="pi">&#10140;</span> Teacher sign in</button>';
+  return '<section class="home">' + IC_BULB + IC_NODES + '<div class="heroW">' + ART_BOOKS + ART_CLIP + '<div class="tagline">Create · Assess · Learn</div>' +
+    '<div class="hero">' + wordmark(true) + '<div class="swoosh"></div><p>Digital mock tests from any chapter - with Bloom\'s taxonomy control and full class analysis.</p></div></div>' +
+    '<div class="rolecards"><div class="rc rc-t"><div class="rch">' + IC_TEACHER + '<span class="rcd"></span><h2>I am a teacher</h2></div><div class="rcb">' + tbody + '</div></div>' +
+    '<div class="rc rc-s"><div class="rch">' + IC_STUDENT + '<span class="rcd"></span><h2>I am a student</h2></div><div class="rcb"><p>Enter the test code your teacher shared.</p>' +
+    '<div class="codein"><span class="key">&#128273;</span><input id="codein" maxlength="8" placeholder="TEST CODE" autocomplete="off"></div><button class="pill orange" data-act="code-go"><span class="pi">&#9654;</span> Start</button></div></div></div>' +
+    (CONFIG.BACKEND_URL ? '' : '<div class="infobar"><span class="ii">i</span><span>Demo mode: tests and results are saved only in this browser. See Settings after sign in to connect the free Google Sheet backend.</span></div>') +
+    '<div class="steps4">' + [['1', 'Upload a chapter', 'Photos, PDF, Word or text - English or Hindi'], ['2', 'Choose and refine', 'Question types, marks and Bloom\'s level for every question'], ['3', 'Publish and share', 'Test code, link and QR code for students'], ['4', 'See full analysis', 'Class, question-wise and student-wise reports by email']].map(function (s) {
+      return '<div class="s4"><div class="s4n">' + s[0] + '</div><b>' + s[1] + '</b><div>' + s[2] + '</div></div>'; }).join('') + '</div>' +
+    '</section>';
+}
+function renderNav() {
+  var n = $('#nav'), h = '';
+  if (S.role === 'teacher' && Auth.user) {
+    h = [['t-create', 'Create test'], ['t-tests', 'My tests'], ['t-settings', 'Settings']].map(function (x) { return '<a href="#" data-act="goto" data-v="' + x[0] + '" class="' + (S.view === x[0] || (S.view === 't-report' && x[0] === 't-tests') ? 'on' : '') + '">' + x[1] + '</a>'; }).join('') + '<span class="who">' + esc(Auth.user.name) + '</span><a href="#" data-act="signout">Sign out</a>';
+  } else if (S.role === 'student' && Auth.user && S.view !== 's-test') h = '<span class="who">' + esc(Auth.user.email) + '</span><a href="#" data-act="signout">Sign out</a>';
+  n.innerHTML = h;
+}
+function go(v) {
+  if (S.view === 's-test' && v !== 's-test') clearInterval(S.timer);
+  S.view = v; render(); window.scrollTo(0, 0);
+  if (v === 't-tests') { S.testsLoaded = false; S.testsErr = null; loadTests(); }
+}
+function render() {
+  var v = S.view, h = '';
+  if (v === 'home') h = viewHome(); else if (v === 'signin') h = viewSignin();
+  else if (v === 't-create') h = viewCreate(); else if (v === 't-publish') h = viewPublish();
+  else if (v === 't-tests') h = viewTests(); else if (v === 't-report') h = viewReport(); else if (v === 't-settings') h = viewSettings();
+  else if (v === 's-code') h = viewCode(); else if (v === 's-info') h = viewInfo(); else if (v === 's-test') h = viewTest(); else if (v === 's-result') h = viewResult();
+  $('#app').innerHTML = h; renderNav(); document.body.classList.toggle('is-home', v === 'home');
+  if (v === 'signin' && CONFIG.BACKEND_URL && CONFIG.GOOGLE_CLIENT_ID) afterSignin();
+  if (v === 't-create' && S.draft) {
+    updateSummary();
+    var dz = $('#drop'); if (dz) {
+      ['dragover', 'dragenter'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
+      dz.addEventListener('drop', function (e) { if (e.dataTransfer.files.length) filesChosen(e.dataTransfer.files); });
+      $('#file').addEventListener('change', function (e) { if (e.target.files.length) filesChosen(e.target.files); e.target.value = ''; });
+    }
+  }
+  if (v === 't-publish') makeQR();
+  if (v === 's-test') { drawQ(); clearInterval(S.timer); tick(); S.timer = setInterval(tick, 1000); }
+}
+function startTeacher() {
+  S.role = 'teacher'; jset('tg_role', 'teacher');
+  needAuth(function () { S.role = 'teacher'; jset('tg_role', 'teacher'); var d = jget('tg_draft', null); S.draft = d ? Object.assign(newDraft(), d) : newDraft(); if (S.draft.bank) rehydrateBank(S.draft.bank); go(S.draft.questions && S.draft.questions.length && S.draft.step === 3 ? 't-create' : 't-tests'); });
+}
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]'); if (!el) return;
+  var act = el.dataset.act; if (el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault();
+  if (S.view === 't-create' && S.draft && createAction(act, el)) return;
+  switch (act) {
+    case 'teacher': startTeacher(); break;
+    case 'code-go': var c = ($('#codein') || {}).value; if (!c || !c.trim()) { toast('Enter the test code.', true); break; } studentEntry(c); break;
+    case 'manual-login': {
+      var nm = $('#lname').value.trim(), em = $('#lemail').value.trim().toLowerCase();
+      if (!nm) { toast('Please enter your name.', true); break; } if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { toast('Please enter a valid email id.', true); break; }
+      Auth.set({ email: em, name: nm, verified: false }); var f = S.afterAuth; S.afterAuth = null; if (f) f(); else go('home'); break;
+    }
+    case 'signout': Auth.clear(); jset('tg_role', ''); S.role = ''; S.draft = null; go('home'); break;
+    case 'goto': if (el.dataset.v === 't-create' && !S.draft) S.draft = newDraft(); go(el.dataset.v); break;
+    case 'newtest': S.draft = newDraft(); try { localStorage.removeItem('tg_draft'); } catch (e2) { } go('t-create'); break;
+    case 'copy': copyText(el.dataset.v); break;
+    case 'share': doShare(); break;
+    case 'open-student': window.open(shareLink(el.dataset.v), '_blank'); break;
+    case 'share-test': S.published = { code: el.dataset.v, title: (S.tests.filter(function (t) { return t.code === el.dataset.v; })[0] || {}).title || '' }; go('t-publish'); break;
+    case 'report': openReport(el.dataset.v); break;
+    case 'refresh-report': openReport(S.reportCode, true); break;
+    case 'toggle-open': { var t = S.tests.filter(function (x) { return x.code === el.dataset.v; })[0]; api('setOpen', { code: el.dataset.v, open: !t.open }).then(function () { go('t-tests'); }, function (er) { toast(er.message, true); }); break; }
+    case 'del-test': modal('<h3>Delete this test?</h3><p>The test and all student results will be deleted permanently. This cannot be undone.</p><div class="row"><button class="btn" data-act="closem">Cancel</button> <button class="btn dng" data-act="del-yes" data-v="' + el.dataset.v + '">Delete</button></div>'); break;
+    case 'del-yes': closeModal(); api('deleteTest', { code: el.dataset.v }).then(function () { toast('Deleted'); go('t-tests'); }, function (er) { toast(er.message, true); }); break;
+    case 'closem': closeModal(); break;
+    case 'tog': { var r = $('#d' + el.dataset.i); if (r) r.hidden = !r.hidden; break; }
+    case 'csv': csvDownload(); break;
+    case 'rtab': S.rtab = el.dataset.v; render(); break;
+    case 'email-report': emailReport(); break;
+    case 'print-one': { var card = $('#sc' + el.dataset.i); document.body.classList.add('print-one'); card.classList.add('pr'); var det = card.querySelector('details'); var wasOpen = det.open; det.open = true; window.print(); det.open = wasOpen; card.classList.remove('pr'); document.body.classList.remove('print-one'); break; }
+    case 'print': window.print(); break;
+    case 'saveai': jset('tg_ai', { key: $('#aikey').value.trim(), model: $('#aimodel').value.trim() || 'gemini-flash-latest' }); toast('Saved'); break;
+    case 'cleardemo': try { localStorage.removeItem('tg_tests'); localStorage.removeItem('tg_att'); } catch (e3) { } toast('Demo data deleted'); break;
+    case 'begin': beginTest(); break;
+    case 'goq': S.stu.cur = Number(el.dataset.i); drawQ(); break;
+    case 'prevq': if (S.stu.cur > 0) { S.stu.cur--; drawQ(); } break;
+    case 'nextq': if (S.stu.cur < S.stu.qs.length - 1) { S.stu.cur++; drawQ(); } break;
+    case 'submit-ask': submitAsk(); break;
+    case 'submit-now': doSubmit(false); break;
+  }
+});
+function onInput(e) {
+  var t = e.target;
+  if (S.view === 't-create') { if (t.dataset && t.dataset.f === 'bloom') return; onDraftInput(e); return; }
+  if (S.view === 's-test' && S.stu) {
+    var q = S.stu.qs[S.stu.cur];
+    if (t.id === 'flag') { S.stu.flags[q.id] = t.checked; persistAns(); drawNav(); return; }
+    if (t.classList.contains('ain')) { S.stu.answers[q.id] = t.value; persistAns(); drawNav(); }
+  }
+}
+document.addEventListener('input', onInput);
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (S.view === 't-create' && t.dataset && t.dataset.f === 'bloom') onDraftInput(e);
+  if (t.id === 'sfilter') { var v = t.value; $all('.scard').forEach(function (c) { c.hidden = !!v && c.id !== 'sc' + v; }); return; }
+  if (t.classList && t.classList.contains('mkov')) {
+    api('setMarks', { code: t.dataset.code, email: t.dataset.email, qid: t.dataset.qid, marks: Number(t.value) }).then(function () { toast('Marks updated'); openReport(S.reportCode, true); }, function (er) { toast(er.message, true); });
+  }
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'codein') { e.preventDefault(); var b = $('[data-act=code-go]'); if (b) b.click(); } });
+window.addEventListener('beforeunload', function (e) { if (S.view === 's-test') { e.preventDefault(); e.returnValue = ''; } });
+
+(function init() {
+  Auth.load();
+  var qs = new URLSearchParams(location.search), t = qs.get('t');
+  if (t) { S.role = 'student'; studentEntry(t); return; }
+  if (Auth.user && jget('tg_role', '') === 'teacher') { S.role = 'teacher'; }
+  go('home');
+})();
+
+
+(function(){document.getElementById('hlogo').innerHTML=LOGO_SVG;document.getElementById('hwm').innerHTML='<span class="hwm">'+wordmark()+'<span class="by">By '+esc(DEV.name)+'</span></span>';document.getElementById('foot').innerHTML=footerHTML();})();
+</script>
+</body>
+</html>
